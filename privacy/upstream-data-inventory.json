@@ -1,0 +1,74 @@
+{
+  "inventory_version": 1,
+  "tracking_by_nords_sdk": false,
+  "advertising_identifiers_collected": false,
+  "data": [
+    {
+      "category": "DeviceID",
+      "apple_type": "NSPrivacyCollectedDataTypeDeviceID",
+      "linked_to_installation": true,
+      "purpose": "analytics",
+      "optional": true,
+      "always_when_analytics_enabled": true
+    },
+    {
+      "category": "ProductInteraction",
+      "apple_type": "NSPrivacyCollectedDataTypeProductInteraction",
+      "linked_to_installation": true,
+      "purpose": "analytics",
+      "optional": true,
+      "always_when_analytics_enabled": true
+    },
+    {
+      "category": "PurchaseHistory",
+      "apple_type": "NSPrivacyCollectedDataTypePurchaseHistory",
+      "linked_to_installation": true,
+      "purpose": "analytics",
+      "optional": true,
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "PerformanceData",
+      "apple_type": "NSPrivacyCollectedDataTypePerformanceData",
+      "linked_to_installation": true,
+      "purpose": "diagnostics",
+      "optional": true,
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "OtherDiagnosticData",
+      "apple_type": "NSPrivacyCollectedDataTypeOtherDiagnosticData",
+      "linked_to_installation": true,
+      "purpose": "diagnostics",
+      "optional": true,
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "AdvertisingData",
+      "apple_type": "NSPrivacyCollectedDataTypeAdvertisingData",
+      "linked_to_installation": true,
+      "purpose": "advertising_measurement",
+      "optional": true,
+      "always_when_analytics_enabled": false
+    }
+  ],
+  "never_send": [
+    "raw_user_text",
+    "email",
+    "phone",
+    "location",
+    "IDFA",
+    "GAID",
+    "receipt_body",
+    "stack_trace",
+    "raw_cmp_token"
+  ],
+  "google_play_guidance": {
+    "Device or other IDs": "app-scoped random installation UUID; not an advertising ID",
+    "App activity": "screens/actions/gameplay/onboarding/custom controlled attributes",
+    "Financial info / purchase history": "optional purchase reports",
+    "App info and performance": "optional controlled diagnostics/loading/performance",
+    "sharing": "host must classify actual processor/provider contracts; no sale/share claim inferred from SDK switch"
+  },
+  "retention": "backend setup must explicitly configure purpose-specific retention and backup deletion; SDK expiry is not a legal retention period"
+}

@@ -1,0 +1,1201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NordsAI EventBatch protocol 1: Unity 1/2 and React Native 3",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/TelemetryEvent"
+      }
+    }
+  },
+  "required": [
+    "protocol_version",
+    "batch_id",
+    "events"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "EventProperties": {
+      "type": "object",
+      "properties": {
+        "level_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "attempt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "level_order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "attempt_number": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "playtime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlaytimeCheckpoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attributes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/TypedAttribute"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "PlaytimeCheckpoint": {
+      "type": "object",
+      "properties": {
+        "playtime_definition_version": {
+          "const": 1
+        },
+        "session_anchor_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        },
+        "checkpoint_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "foreground_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "gameplay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "menu_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "loading_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "advertisement_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "paused_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "days": {
+          "type": "array",
+          "maxItems": 366,
+          "items": {
+            "$ref": "#/$defs/DailyPlaytime"
+          }
+        }
+      },
+      "required": [
+        "playtime_definition_version",
+        "session_anchor_utc",
+        "checkpoint_index",
+        "elapsed_ms",
+        "foreground_ms",
+        "gameplay_ms",
+        "menu_ms",
+        "loading_ms",
+        "advertisement_ms",
+        "paused_ms",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "DailyPlaytime": {
+      "type": "object",
+      "properties": {
+        "date_utc": {
+          "type": "string",
+          "format": "date"
+        },
+        "foreground_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "gameplay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "menu_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "loading_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "advertisement_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "paused_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      },
+      "required": [
+        "date_utc",
+        "foreground_ms",
+        "gameplay_ms",
+        "menu_ms",
+        "loading_ms",
+        "advertisement_ms",
+        "paused_ms"
+      ],
+      "additionalProperties": false
+    },
+    "TypedAttribute": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "decimal",
+            "boolean"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "integer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^-?[0-9]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^-?[0-9]+([.][0-9]+)?([eE][+-]?[0-9]+)?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "decimal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^-?[0-9]+([.][0-9]+)?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "boolean"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^(true|false)$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UnityTelemetryEvent": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_name": {
+          "enum": [
+            "session_start",
+            "session_activity",
+            "session_end",
+            "first_open",
+            "first_observed",
+            "game_start",
+            "level_start",
+            "level_complete",
+            "level_fail",
+            "level_quit",
+            "tutorial_start",
+            "tutorial_step_complete",
+            "tutorial_complete",
+            "tutorial_quit",
+            "custom_event",
+            "economy_source",
+            "economy_sink",
+            "ad_request",
+            "ad_impression",
+            "ad_failed",
+            "ad_reward_granted",
+            "purchase_started",
+            "purchase_reported",
+            "purchase_failed",
+            "purchase_restored",
+            "experiment_exposure",
+            "loading_summary",
+            "performance_summary",
+            "handled_error",
+            "attribution_reported"
+          ]
+        },
+        "schema_version": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "installation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "occurred_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        },
+        "app_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "build_number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sdk_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "analytics_consent": {
+          "const": "granted"
+        },
+        "properties": {
+          "$ref": "#/$defs/EventProperties"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_name",
+        "schema_version",
+        "game_id",
+        "environment",
+        "installation_id",
+        "session_id",
+        "sequence_number",
+        "occurred_at_utc",
+        "app_version",
+        "build_number",
+        "sdk_version",
+        "platform",
+        "analytics_consent",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "session_activity",
+                  "session_end"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "playtime"
+                ],
+                "properties": {
+                  "playtime": {
+                    "$ref": "#/$defs/PlaytimeCheckpoint"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "level_start",
+                  "level_complete",
+                  "level_fail",
+                  "level_quit"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "level_id",
+                  "attempt_id",
+                  "content_version",
+                  "level_order",
+                  "attempt_number"
+                ],
+                "properties": {
+                  "level_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "attempt_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "content_version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "level_order": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854775807
+                  },
+                  "attempt_number": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854775807
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "session_start",
+                  "session_activity",
+                  "level_start",
+                  "level_complete",
+                  "level_fail"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "attributes"
+                ],
+                "properties": {
+                  "attributes": {
+                    "type": "array"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DailyUsage": {
+      "type": "object",
+      "properties": {
+        "date_utc": {
+          "type": "string",
+          "format": "date"
+        },
+        "foreground_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "active_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "idle_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "loading_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "interrupted_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "date_utc",
+        "foreground_ms",
+        "active_ms",
+        "idle_ms",
+        "loading_ms",
+        "interrupted_ms"
+      ],
+      "additionalProperties": false
+    },
+    "UsageCheckpoint": {
+      "type": "object",
+      "properties": {
+        "usage_definition_version": {
+          "const": 1
+        },
+        "session_anchor_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        },
+        "checkpoint_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "foreground_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "active_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "idle_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "loading_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "interrupted_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "days": {
+          "type": "array",
+          "maxItems": 366,
+          "items": {
+            "$ref": "#/$defs/DailyUsage"
+          }
+        }
+      },
+      "required": [
+        "usage_definition_version",
+        "session_anchor_utc",
+        "checkpoint_index",
+        "elapsed_ms",
+        "foreground_ms",
+        "active_ms",
+        "idle_ms",
+        "loading_ms",
+        "interrupted_ms",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "MobileEventProperties": {
+      "type": "object",
+      "properties": {
+        "attributes": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/TypedAttribute"
+          }
+        },
+        "usage": {
+          "$ref": "#/$defs/UsageCheckpoint"
+        },
+        "screen_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "action_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "flow_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "step_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "error_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "error_domain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "product_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transaction_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ad_unit_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ad_format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "network": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "revenue": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,28})?$"
+        },
+        "link_route": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "campaign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "experiment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "variant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "config_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "step_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "attributes"
+      ],
+      "additionalProperties": false
+    },
+    "MobileEvent": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "game_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "installation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "occurred_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        },
+        "app_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "build_number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sdk_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "analytics_consent": {
+          "const": "granted"
+        },
+        "event_name": {
+          "enum": [
+            "session_start",
+            "session_activity",
+            "session_end",
+            "app_open",
+            "screen_view",
+            "action",
+            "onboarding_start",
+            "onboarding_step_complete",
+            "onboarding_complete",
+            "onboarding_abandon",
+            "custom_event",
+            "loading_summary",
+            "handled_error",
+            "purchase_reported",
+            "ad_revenue_reported",
+            "attribution_reported",
+            "deep_link_opened",
+            "experiment_exposure"
+          ]
+        },
+        "schema_version": {
+          "const": 3
+        },
+        "sdk_name": {
+          "enum": [
+            "react_native",
+            "ios_swift",
+            "android_kotlin"
+          ]
+        },
+        "properties": {
+          "$ref": "#/$defs/MobileEventProperties"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_name",
+        "schema_version",
+        "game_id",
+        "environment",
+        "installation_id",
+        "session_id",
+        "sequence_number",
+        "occurred_at_utc",
+        "app_version",
+        "build_number",
+        "sdk_version",
+        "platform",
+        "analytics_consent",
+        "properties",
+        "sdk_name"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "session_activity",
+                  "session_end"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "usage"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "screen_view"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "screen_name"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "action"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "action_name"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "onboarding_start",
+                  "onboarding_complete",
+                  "onboarding_abandon"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "flow_id"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "onboarding_step_complete"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "flow_id",
+                  "step_id",
+                  "step_index"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "loading_summary"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "operation",
+                  "duration_ms",
+                  "success"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "handled_error"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "error_code",
+                  "error_domain"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "purchase_reported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "product_id",
+                  "transaction_id",
+                  "revenue",
+                  "currency",
+                  "verified"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "ad_revenue_reported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "provider",
+                  "ad_unit_id",
+                  "ad_format",
+                  "revenue",
+                  "currency"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "attribution_reported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "provider",
+                  "source"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "deep_link_opened"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "link_route"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_name": {
+                "enum": [
+                  "experiment_exposure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "required": [
+                  "experiment_id",
+                  "variant_id",
+                  "config_revision"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TelemetryEvent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UnityTelemetryEvent"
+        },
+        {
+          "$ref": "#/$defs/MobileEvent"
+        }
+      ]
+    }
+  }
+}

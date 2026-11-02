@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ai.nords.sdk.ContractTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-02T05:16:26.655Z" hostname="Uras-MacBook-Air.local" time="0.042">
+  <properties/>
+  <testcase name="privacyDecisionValidatesNoticeScopeAndExpiry" classname="ai.nords.sdk.ContractTest" time="0.018"/>
+  <testcase name="ackRequiresExactCoverageAndBatchId" classname="ai.nords.sdk.ContractTest" time="0.004"/>
+  <testcase name="configNormalizesAndRespectsLocalOptOut" classname="ai.nords.sdk.ContractTest" time="0.002"/>
+  <testcase name="backwardsMonotonicClockDoesNotSubtract" classname="ai.nords.sdk.ContractTest" time="0.003"/>
+  <testcase name="retryAfterSecondsAndHttpDateAreBounded" classname="ai.nords.sdk.ContractTest" time="0.003"/>
+  <testcase name="typedAttributesRetainLongAndDecimal" classname="ai.nords.sdk.ContractTest" time="0.002"/>
+  <testcase name="receiptHandlesTerminalTransientAndUnsupported" classname="ai.nords.sdk.ContractTest" time="0.0"/>
+  <testcase name="usageSplitsAtUtcMidnightAndIgnoresWallJumps" classname="ai.nords.sdk.ContractTest" time="0.001"/>
+  <testcase name="configRequiresConfigAndRejectsExpiredOrWrongTypes" classname="ai.nords.sdk.ContractTest" time="0.001"/>
+  <testcase name="privacyPurposesChildAndGpcAreEnforced" classname="ai.nords.sdk.ContractTest" time="0.001"/>
+  <testcase name="attributesAreImmutableAndBounded" classname="ai.nords.sdk.ContractTest" time="0.002"/>
+  <testcase name="configRejectsDowngradeMutationUnknownAndProvider" classname="ai.nords.sdk.ContractTest" time="0.004"/>
+  <testcase name="backgroundIsExcludedAndCategoriesSum" classname="ai.nords.sdk.ContractTest" time="0.0"/>
+  <testcase name="networkConfigurationRejectsUnsafeEndpoints" classname="ai.nords.sdk.ContractTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

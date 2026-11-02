@@ -1,0 +1,13 @@
+NordsAI Android SDK 0.1.0-alpha.0
+Native Kotlin SDK and local verification assets for NordsAI.
+Distribution and product licensing are governed by the owner's NordsAI terms.
+
+Runtime dependencies are resolved separately by Maven:
+- Kotlin standard library 2.2.10 — JetBrains, Apache License 2.0.
+- OkHttp 4.12.0 and Okio 3.6.0 — Square contributors, Apache License 2.0.
+Their upstream notices/licenses remain applicable. No provider SDK is bundled.
+
+Fixture credentials are public test constants and grant no access to company services.
+Debug APKs use the local Android debug signing configuration; the optional R8 release
+smoke APK is signed with the same local debug key strictly for emulator verification.
+No signing private key or machine-specific local.properties is included.

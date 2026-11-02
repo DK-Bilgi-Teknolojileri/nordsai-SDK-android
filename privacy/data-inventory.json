@@ -1,0 +1,116 @@
+{
+  "inventory_version": 1,
+  "sdk_name": "android_kotlin",
+  "platform": "Android",
+  "tracking_by_nords_sdk": false,
+  "advertising_identifiers_collected": false,
+  "storage": {
+    "analytics": "App-private noBackupFilesDir SQLite WAL/FULL",
+    "essential_preferences": "Separate app-private noBackupFilesDir AtomicFile",
+    "backup_included": false
+  },
+  "data": [
+    {
+      "category": "pseudonymous_installation_and_session",
+      "fields": [
+        "installation_id",
+        "session_id",
+        "event_id",
+        "sequence_number"
+      ],
+      "purpose": "analytics",
+      "always_when_analytics_enabled": true
+    },
+    {
+      "category": "app_metadata",
+      "fields": [
+        "game_id",
+        "environment",
+        "sdk_name",
+        "sdk_version",
+        "app_version",
+        "build_number",
+        "platform",
+        "occurred_at_utc"
+      ],
+      "purpose": "analytics",
+      "always_when_analytics_enabled": true
+    },
+    {
+      "category": "app_interaction_and_usage",
+      "fields": [
+        "screen_name",
+        "action_name",
+        "onboarding flow/step",
+        "cumulative usage and UTC days",
+        "developer attributes"
+      ],
+      "purpose": "analytics",
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "diagnostics",
+      "fields": [
+        "operation",
+        "duration_ms",
+        "success",
+        "error_domain",
+        "error_code"
+      ],
+      "purpose": "diagnostics",
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "host_purchase_report",
+      "fields": [
+        "product_id",
+        "transaction_id",
+        "revenue",
+        "currency",
+        "verified=false"
+      ],
+      "purpose": "analytics",
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "host_ad_and_attribution_report",
+      "fields": [
+        "provider",
+        "ad_unit_id",
+        "ad_format",
+        "revenue",
+        "currency",
+        "source",
+        "campaign"
+      ],
+      "purpose": "advertising_measurement",
+      "always_when_analytics_enabled": false
+    },
+    {
+      "category": "privacy_evidence",
+      "fields": [
+        "nords_privacy_id on events",
+        "decision/evidence fields only via authenticated host outbox"
+      ],
+      "purpose": "consent_evidence",
+      "always_when_analytics_enabled": false
+    }
+  ],
+  "never_automatically_collected": [
+    "GAID",
+    "Android ID",
+    "IMEI",
+    "fingerprint",
+    "location",
+    "contacts",
+    "microphone",
+    "camera",
+    "raw URL",
+    "receipt body",
+    "raw exception stack",
+    "email",
+    "phone",
+    "raw CMP token"
+  ],
+  "note": "Actual enabled modules and host-supplied attributes determine the application data declaration. Upstream multi-SDK inventory is retained separately for provenance."
+}

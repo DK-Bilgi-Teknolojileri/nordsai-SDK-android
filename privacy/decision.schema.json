@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nords PrivacyDecision v1",
+  "type": "object",
+  "properties": {
+    "privacy_version": {
+      "const": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "notice_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+    },
+    "occurred_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "expires_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "enum": [
+        "host_ui",
+        "cmp"
+      ]
+    },
+    "purposes": {
+      "type": "object",
+      "properties": {
+        "analytics": {
+          "enum": [
+            "unknown",
+            "granted",
+            "denied"
+          ]
+        },
+        "diagnostics": {
+          "enum": [
+            "unknown",
+            "granted",
+            "denied"
+          ]
+        },
+        "advertising_measurement": {
+          "enum": [
+            "unknown",
+            "granted",
+            "denied"
+          ]
+        },
+        "cross_app_tracking": {
+          "enum": [
+            "unknown",
+            "granted",
+            "denied"
+          ]
+        }
+      },
+      "required": [
+        "analytics",
+        "diagnostics",
+        "advertising_measurement",
+        "cross_app_tracking"
+      ],
+      "additionalProperties": false
+    },
+    "audience": {
+      "enum": [
+        "unknown",
+        "adult",
+        "under_age_of_consent"
+      ]
+    },
+    "parental_authorization": {
+      "enum": [
+        "not_provided",
+        "host_verified"
+      ]
+    },
+    "sale_or_share_opt_out": {
+      "type": "boolean"
+    },
+    "global_privacy_control": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "privacy_version",
+    "decision_id",
+    "app_id",
+    "environment",
+    "notice_version",
+    "occurred_at_utc",
+    "expires_at_utc",
+    "source",
+    "purposes",
+    "audience",
+    "parental_authorization",
+    "sale_or_share_opt_out",
+    "global_privacy_control"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="24" failures="0" errors="0" skipped="0" time="1.111" timestamp="2026-11-02T05:16:30" hostname="localhost">
+  <testsuite name="ai.nords.sdk.DeviceTest" tests="24" failures="0" errors="0" skipped="0" time="0.721" timestamp="2026-11-02T05:16:30" hostname="localhost">
+    <properties>
+      <property name="device" value="Medium_Phone_API_37.0(AVD) - 17" />
+      <property name="flavor" value="" />
+      <property name="project" value=":sdk" />
+    </properties>
+    <testcase name="testAuthFailureBlocksUntilReconfigure" classname="ai.nords.sdk.DeviceTest" time="0.042" />
+    <testcase name="testPrivacyExpiryUsesMonotonicDeadlineAndRevokeTombstone" classname="ai.nords.sdk.DeviceTest" time="0.067" />
+    <testcase name="testNoIdentityOrNetworkBeforeConsent" classname="ai.nords.sdk.DeviceTest" time="0.001" />
+    <testcase name="testManagedPrivacyPersistencePurposesAndNewIdentity" classname="ai.nords.sdk.DeviceTest" time="0.064" />
+    <testcase name="testConsentRevocationPurgesQueueIdentityAndConfig" classname="ai.nords.sdk.DeviceTest" time="0.035" />
+    <testcase name="testSQLiteFullSyncAndPurgeIntentRecovery" classname="ai.nords.sdk.DeviceTest" time="0.03" />
+    <testcase name="testConcurrentRefreshSharesCommittedResult" classname="ai.nords.sdk.DeviceTest" time="0.001" />
+    <testcase name="testLateAckCannotDeleteNewInstallation" classname="ai.nords.sdk.DeviceTest" time="0.06" />
+    <testcase name="testInteractionIdleDeadlineSurvivesSessionRotation" classname="ai.nords.sdk.DeviceTest" time="0.0" />
+    <testcase name="testAllMobileEventsEmitSharedSchema3" classname="ai.nords.sdk.DeviceTest" time="0.066" />
+    <testcase name="testSessionTimeoutAndForegroundArithmetic" classname="ai.nords.sdk.DeviceTest" time="0.033" />
+    <testcase name="testRetryableAndTerminalReceipt" classname="ai.nords.sdk.DeviceTest" time="0.033" />
+    <testcase name="testConfigCacheColdStartExpiryAndLocalOptOut" classname="ai.nords.sdk.DeviceTest" time="0.033" />
+    <testcase name="testInteractionBecomesIdleAtDeadlineEvenWithDelayedTick" classname="ai.nords.sdk.DeviceTest" time="0.036" />
+    <testcase name="testMalformedReceiptKeepsBacklogAndBackoff" classname="ai.nords.sdk.DeviceTest" time="0.001" />
+    <testcase name="testSQLiteDurabilityAndNewSessionAfterReopen" classname="ai.nords.sdk.DeviceTest" time="0.071" />
+    <testcase name="testCompleteReceiptRemovesEventsDurably" classname="ai.nords.sdk.DeviceTest" time="0.001" />
+    <testcase name="test413ShrinksBatchAndSingleEventBlocks" classname="ai.nords.sdk.DeviceTest" time="0.03" />
+    <testcase name="testCorruptPersistedEventFailsClosed" classname="ai.nords.sdk.DeviceTest" time="0.03" />
+    <testcase name="testConfigLateResponseCannotRecreatePurgedCache" classname="ai.nords.sdk.DeviceTest" time="0.028" />
+    <testcase name="testScopeLockRejectsSecondWriter" classname="ai.nords.sdk.DeviceTest" time="0.0" />
+    <testcase name="testQueueLimitsRejectWithoutEviction" classname="ai.nords.sdk.DeviceTest" time="0.027" />
+    <testcase name="testUnsupportedSchemaRetainsEntireBatch" classname="ai.nords.sdk.DeviceTest" time="0.031" />
+    <testcase name="testOnboardingAndExposureOnlyAdvanceAfterCommit" classname="ai.nords.sdk.DeviceTest" time="0.001" />
+  </testsuite>
+</testsuites>

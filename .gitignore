@@ -1,0 +1,13 @@
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+.venv/
+__pycache__/
+output/
+.kotlin/
+
+# Android Studio generated daemon JVM preference
+/gradle/gradle-daemon-jvm.properties

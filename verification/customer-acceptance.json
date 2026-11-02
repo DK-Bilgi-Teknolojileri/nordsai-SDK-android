@@ -1,0 +1,105 @@
+{
+  "device": "sdk_gphone64_arm64",
+  "android_api": "37",
+  "checks": [
+    {
+      "name": "fresh install has no consent, identity or telemetry",
+      "passed": true
+    },
+    {
+      "name": "offline event writes commit to Android SQLite",
+      "passed": true
+    },
+    {
+      "name": "SIGKILL preserves installation identity",
+      "passed": true
+    },
+    {
+      "name": "SIGKILL preserves every queued event ID and payload",
+      "passed": true
+    },
+    {
+      "name": "cold process starts a new session",
+      "passed": true
+    },
+    {
+      "name": "native HTTP config fetched and persisted",
+      "passed": true
+    },
+    {
+      "name": "panel actions=false blocks new actions",
+      "passed": true
+    },
+    {
+      "name": "offline cold start uses same cached policy",
+      "passed": true
+    },
+    {
+      "name": "foreground polling applies new panel revision automatically",
+      "passed": true
+    },
+    {
+      "name": "new panel policy permits actions",
+      "passed": true
+    },
+    {
+      "name": "real batch ACK removes durable backlog",
+      "passed": true
+    },
+    {
+      "name": "panel sees native Android SDK identity",
+      "passed": true
+    },
+    {
+      "name": "same local panel groups by app/environment/sdk",
+      "passed": true
+    },
+    {
+      "name": "Application lifecycle detects Home/background without manual SDK call",
+      "passed": true
+    },
+    {
+      "name": "background time never increases foreground usage",
+      "passed": true
+    },
+    {
+      "name": "503 preserves backlog",
+      "passed": true
+    },
+    {
+      "name": "revoke removes identity, backlog and feature cache",
+      "passed": true
+    },
+    {
+      "name": "revoke cleanup survives SIGKILL",
+      "passed": true
+    },
+    {
+      "name": "regrant creates a different installation",
+      "passed": true
+    },
+    {
+      "name": "managed grant emits common privacy proof on every event",
+      "passed": true
+    },
+    {
+      "name": "host evidence fixture commits authenticated decision",
+      "passed": true
+    },
+    {
+      "name": "authenticated access request completes against fixture",
+      "passed": true
+    },
+    {
+      "name": "managed decision and identity restore after SIGKILL",
+      "passed": true
+    },
+    {
+      "name": "legacy emergency revoke cannot restore managed grant",
+      "passed": true
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "source_dependency": "ai.nords:nordsai-android:0.1.0-alpha.0 via Maven, no project(:sdk)"
+}

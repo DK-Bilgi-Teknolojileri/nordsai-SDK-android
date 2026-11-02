@@ -1,0 +1,10 @@
+{
+  "result": "passed",
+  "source": "extracted release/customer",
+  "repository": "extracted release/maven",
+  "dependency": "ai.nords:nordsai-android:0.1.0-alpha.0",
+  "source_project_dependency": false,
+  "aar_sha256": "7cdb26c675e861920b4a392d52b6abd9d334fc4d635d1ad44f7333521600f24a",
+  "manifest_checksums_verified": true,
+  "debug_apk_built": true
+}

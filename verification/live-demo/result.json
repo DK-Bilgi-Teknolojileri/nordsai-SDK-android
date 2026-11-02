@@ -1,0 +1,123 @@
+{
+  "result": "passed",
+  "source": "ai.nords.sample visible emulator UI buttons",
+  "server": "http://127.0.0.1:8765",
+  "sdk_name": "android_kotlin",
+  "platform": "Android",
+  "installation_id": "3d8f8f60-9d26-420d-aca4-79a071d3030d",
+  "session_id": "c1efbeab-a003-4ddd-8443-1d8b851443e6",
+  "durable_event_count_at_capture": 116,
+  "key_events": [
+    {
+      "analytics_consent": "granted",
+      "app_version": "1.0",
+      "build_number": "1",
+      "environment": "development",
+      "event_id": "93d3d250-19b0-4b7d-81c1-319c61735228",
+      "event_name": "session_start",
+      "game_id": "test-app",
+      "installation_id": "3d8f8f60-9d26-420d-aca4-79a071d3030d",
+      "occurred_at_utc": "2026-11-02T05:31:40.301Z",
+      "platform": "Android",
+      "properties": {
+        "attributes": [
+          {
+            "key": "nords_privacy_id",
+            "type": "string",
+            "value": "758e2034-a8fa-4e4e-986c-0a34f5452d9d"
+          }
+        ]
+      },
+      "schema_version": 3,
+      "sdk_name": "android_kotlin",
+      "sdk_version": "0.1.0-alpha.0",
+      "sequence_number": 1,
+      "session_id": "c1efbeab-a003-4ddd-8443-1d8b851443e6"
+    },
+    {
+      "analytics_consent": "granted",
+      "app_version": "1.0",
+      "build_number": "1",
+      "environment": "development",
+      "event_id": "af34a04b-41d4-46bb-ac61-4d5e87cf416a",
+      "event_name": "app_open",
+      "game_id": "test-app",
+      "installation_id": "3d8f8f60-9d26-420d-aca4-79a071d3030d",
+      "occurred_at_utc": "2026-11-02T05:31:40.316Z",
+      "platform": "Android",
+      "properties": {
+        "attributes": [
+          {
+            "key": "nords_privacy_id",
+            "type": "string",
+            "value": "758e2034-a8fa-4e4e-986c-0a34f5452d9d"
+          }
+        ]
+      },
+      "schema_version": 3,
+      "sdk_name": "android_kotlin",
+      "sdk_version": "0.1.0-alpha.0",
+      "sequence_number": 2,
+      "session_id": "c1efbeab-a003-4ddd-8443-1d8b851443e6"
+    },
+    {
+      "analytics_consent": "granted",
+      "app_version": "1.0",
+      "build_number": "1",
+      "environment": "development",
+      "event_id": "71e1378b-1a38-4a30-835a-b28e0ca45dc1",
+      "event_name": "screen_view",
+      "game_id": "test-app",
+      "installation_id": "3d8f8f60-9d26-420d-aca4-79a071d3030d",
+      "occurred_at_utc": "2026-11-02T05:31:48.674Z",
+      "platform": "Android",
+      "properties": {
+        "attributes": [
+          {
+            "key": "nords_privacy_id",
+            "type": "string",
+            "value": "758e2034-a8fa-4e4e-986c-0a34f5452d9d"
+          }
+        ],
+        "screen_name": "demo.home"
+      },
+      "schema_version": 3,
+      "sdk_name": "android_kotlin",
+      "sdk_version": "0.1.0-alpha.0",
+      "sequence_number": 11,
+      "session_id": "c1efbeab-a003-4ddd-8443-1d8b851443e6"
+    },
+    {
+      "analytics_consent": "granted",
+      "app_version": "1.0",
+      "build_number": "1",
+      "environment": "development",
+      "event_id": "a65e13b0-86a8-4886-8d2c-f3aaf15066fd",
+      "event_name": "action",
+      "game_id": "test-app",
+      "installation_id": "3d8f8f60-9d26-420d-aca4-79a071d3030d",
+      "occurred_at_utc": "2026-11-02T05:31:48.760Z",
+      "platform": "Android",
+      "properties": {
+        "action_name": "demo.button",
+        "attributes": [
+          {
+            "key": "nords_privacy_id",
+            "type": "string",
+            "value": "758e2034-a8fa-4e4e-986c-0a34f5452d9d"
+          }
+        ]
+      },
+      "schema_version": 3,
+      "sdk_name": "android_kotlin",
+      "sdk_version": "0.1.0-alpha.0",
+      "sequence_number": 12,
+      "session_id": "c1efbeab-a003-4ddd-8443-1d8b851443e6"
+    }
+  ],
+  "evidence_helper_submitted_analytics_events": 0,
+  "screenshots": [
+    "emulator.png",
+    "panel.jpg"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "result": "passed",
+  "r8_minified": true,
+  "signature": "local Android debug key, emulator smoke only",
+  "production_signing": false,
+  "debug_probes_absent": true,
+  "cleartext_override_absent": true,
+  "launched_activity": "ai.nords.customer/.MainActivity",
+  "source_apk": "customer/app/build/outputs/apk/release/app-release-unsigned.apk"
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FeatureConfig",
+  "type": "object",
+  "properties": {
+    "config_version": {
+      "const": 1
+    },
+    "catalog_version": {
+      "const": 1
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "expires_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "modules": {
+      "type": "object",
+      "properties": {
+        "consent": {
+          "const": true
+        },
+        "identity_queue": {
+          "const": true
+        },
+        "sessions": {
+          "const": true
+        },
+        "app_lifecycle": {
+          "type": "boolean"
+        },
+        "screens": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "boolean"
+        },
+        "onboarding": {
+          "type": "boolean"
+        },
+        "custom_events": {
+          "type": "boolean"
+        },
+        "loading": {
+          "type": "boolean"
+        },
+        "handled_errors": {
+          "type": "boolean"
+        },
+        "purchases": {
+          "type": "boolean"
+        },
+        "ad_revenue": {
+          "type": "boolean"
+        },
+        "attribution": {
+          "type": "boolean"
+        },
+        "deep_links": {
+          "type": "boolean"
+        },
+        "experiments": {
+          "type": "boolean"
+        },
+        "ad_mediation": {
+          "const": false
+        },
+        "attribution_service": {
+          "const": false
+        },
+        "purchase_verification": {
+          "const": false
+        },
+        "native_crashes": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "checkpoint_interval_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 300000
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "config_version",
+    "catalog_version",
+    "app_id",
+    "environment",
+    "revision",
+    "expires_at_utc",
+    "modules",
+    "settings"
+  ],
+  "additionalProperties": false
+}

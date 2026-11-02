@@ -1,0 +1,454 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NordsAI SDK privacy handoff contract",
+    "version": "1.0.0",
+    "description": "Proposed production contract backed by a loopback test fixture. Endpoints are not deployed by this SDK work. Authentication must bind the verified subject to tenant, app, environment and installation; a public SDK key is insufficient."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid",
+      "description": "Replace with reviewed production endpoint"
+    }
+  ],
+  "paths": {
+    "/v1/privacy-decisions": {
+      "post": {
+        "operationId": "recordPrivacyDecision",
+        "security": [
+          {
+            "VerifiedSubject": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrivacyEvidence"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Same immutable evidence already recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyRecordResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Evidence durably recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid schema or semantics"
+          },
+          "403": {
+            "description": "Subject/scope authorization failed"
+          },
+          "409": {
+            "description": "Decision ID mutation or predecessor/head conflict"
+          },
+          "422": {
+            "description": "Expired grant or unsupported notice version"
+          }
+        }
+      }
+    },
+    "/v1/privacy-requests": {
+      "post": {
+        "operationId": "requestDataRights",
+        "security": [
+          {
+            "VerifiedSubject": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataRightsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Existing idempotent job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyJobResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Verified request received; not proof of production erasure completion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyJobResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Subject/scope authorization failed"
+          },
+          "409": {
+            "description": "Request ID reused with different payload"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "VerifiedSubject": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Server-issued host/user subject authorization. Fixture uses a fixed test token and is not production authentication."
+      }
+    },
+    "schemas": {
+      "PrivacyDecision": {
+        "title": "Nords PrivacyDecision v1",
+        "type": "object",
+        "properties": {
+          "privacy_version": {
+            "const": 1
+          },
+          "decision_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "app_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "environment": {
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "notice_version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "occurred_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "expires_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "source": {
+            "enum": [
+              "host_ui",
+              "cmp"
+            ]
+          },
+          "purposes": {
+            "type": "object",
+            "properties": {
+              "analytics": {
+                "enum": [
+                  "unknown",
+                  "granted",
+                  "denied"
+                ]
+              },
+              "diagnostics": {
+                "enum": [
+                  "unknown",
+                  "granted",
+                  "denied"
+                ]
+              },
+              "advertising_measurement": {
+                "enum": [
+                  "unknown",
+                  "granted",
+                  "denied"
+                ]
+              },
+              "cross_app_tracking": {
+                "enum": [
+                  "unknown",
+                  "granted",
+                  "denied"
+                ]
+              }
+            },
+            "required": [
+              "analytics",
+              "diagnostics",
+              "advertising_measurement",
+              "cross_app_tracking"
+            ],
+            "additionalProperties": false
+          },
+          "audience": {
+            "enum": [
+              "unknown",
+              "adult",
+              "under_age_of_consent"
+            ]
+          },
+          "parental_authorization": {
+            "enum": [
+              "not_provided",
+              "host_verified"
+            ]
+          },
+          "sale_or_share_opt_out": {
+            "type": "boolean"
+          },
+          "global_privacy_control": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "privacy_version",
+          "decision_id",
+          "app_id",
+          "environment",
+          "notice_version",
+          "occurred_at_utc",
+          "expires_at_utc",
+          "source",
+          "purposes",
+          "audience",
+          "parental_authorization",
+          "sale_or_share_opt_out",
+          "global_privacy_control"
+        ],
+        "additionalProperties": false
+      },
+      "PrivacyEvidence": {
+        "title": "Nords privacy evidence envelope v1",
+        "type": "object",
+        "properties": {
+          "evidence_version": {
+            "const": 1
+          },
+          "decision": {
+            "$ref": "#/components/schemas/PrivacyDecision"
+          },
+          "installation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "supersedes_decision_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "previous_installation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "evidence_version",
+          "decision",
+          "installation_id",
+          "supersedes_decision_id",
+          "previous_installation_id"
+        ],
+        "additionalProperties": false
+      },
+      "DataRightsRequest": {
+        "title": "Nords DataRightsRequest v1",
+        "type": "object",
+        "properties": {
+          "request_version": {
+            "const": 1
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "app_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "environment": {
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "sdk_name": {
+            "enum": [
+              "unity",
+              "react_native",
+              "ios_swift",
+              "android_kotlin"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "access",
+              "erase"
+            ]
+          },
+          "requested_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "installation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "privacy_decision_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "request_version",
+          "request_id",
+          "app_id",
+          "environment",
+          "sdk_name",
+          "kind",
+          "requested_at_utc",
+          "installation_id",
+          "privacy_decision_id"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "installation_id": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "properties": {
+              "privacy_decision_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "PrivacyRecordResponse": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "status"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "const": "recorded"
+          }
+        }
+      },
+      "PrivacyJobResponse": {
+        "type": "object",
+        "required": [
+          "request_id",
+          "status"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "received",
+              "prepared",
+              "completed",
+              "failed"
+            ]
+          },
+          "backup_tombstone_recorded": {
+            "type": "boolean"
+          },
+          "event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-ingestion-extension": {
+    "route": "POST /v1/event-batches",
+    "event_reference": "properties.attributes: [{key:nords_privacy_id,type:string,value:decision_uuid}]",
+    "receipt_protocol_unchanged": true,
+    "unknown_proof": {
+      "status": 425,
+      "headers": {
+        "Retry-After": "1"
+      },
+      "atomic_batch": "No accepted ACK until evidence is present"
+    },
+    "invalid_or_revoked_purpose": {
+      "receipt_code": "invalid_event",
+      "retryable": false
+    },
+    "required_server_validation": [
+      "event schema",
+      "tenant/app/environment",
+      "verified installation binding",
+      "unique proof reference",
+      "event time within decision validity",
+      "server-time expiry",
+      "current purpose grant",
+      "revocation chain",
+      "erasure tombstones"
+    ]
+  }
+}

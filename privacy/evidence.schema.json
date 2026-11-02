@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nords privacy evidence envelope v1",
+  "type": "object",
+  "properties": {
+    "evidence_version": {
+      "const": 1
+    },
+    "decision": {
+      "$ref": "./decision.schema.json"
+    },
+    "installation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "supersedes_decision_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "previous_installation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "evidence_version",
+    "decision",
+    "installation_id",
+    "supersedes_decision_id",
+    "previous_installation_id"
+  ],
+  "additionalProperties": false
+}

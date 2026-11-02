@@ -1,0 +1,59 @@
+{
+  "decision": {
+    "privacy_version": 1,
+    "decision_id": "52a453d9-77f1-4bd8-bab0-23ace2b4e97c",
+    "app_id": "test-app",
+    "environment": "development",
+    "notice_version": "v1",
+    "occurred_at_utc": "2026-11-02T05:16:56.855Z",
+    "expires_at_utc": "2026-11-03T05:16:56.855Z",
+    "source": "host_ui",
+    "purposes": {
+      "analytics": "granted",
+      "diagnostics": "denied",
+      "advertising_measurement": "denied",
+      "cross_app_tracking": "denied"
+    },
+    "audience": "unknown",
+    "parental_authorization": "not_provided",
+    "sale_or_share_opt_out": true,
+    "global_privacy_control": false
+  },
+  "evidence": {
+    "evidence_version": 1,
+    "decision": {
+      "privacy_version": 1,
+      "decision_id": "52a453d9-77f1-4bd8-bab0-23ace2b4e97c",
+      "app_id": "test-app",
+      "environment": "development",
+      "notice_version": "v1",
+      "occurred_at_utc": "2026-11-02T05:16:56.855Z",
+      "expires_at_utc": "2026-11-03T05:16:56.855Z",
+      "source": "host_ui",
+      "purposes": {
+        "analytics": "granted",
+        "diagnostics": "denied",
+        "advertising_measurement": "denied",
+        "cross_app_tracking": "denied"
+      },
+      "audience": "unknown",
+      "parental_authorization": "not_provided",
+      "sale_or_share_opt_out": true,
+      "global_privacy_control": false
+    },
+    "installation_id": "e91ad04b-2256-4be5-9dd1-e4e2ee85f487",
+    "supersedes_decision_id": null,
+    "previous_installation_id": "a596d1d3-e509-4bfa-8df0-7455c200c361"
+  },
+  "rights": {
+    "request_version": 1,
+    "request_id": "69864b58-f41f-49ae-b79d-b0f9d4db3a8f",
+    "app_id": "test-app",
+    "environment": "development",
+    "sdk_name": "android_kotlin",
+    "kind": "access",
+    "requested_at_utc": "2026-11-02T05:16:57.304Z",
+    "installation_id": "e91ad04b-2256-4be5-9dd1-e4e2ee85f487",
+    "privacy_decision_id": "52a453d9-77f1-4bd8-bab0-23ace2b4e97c"
+  }
+}

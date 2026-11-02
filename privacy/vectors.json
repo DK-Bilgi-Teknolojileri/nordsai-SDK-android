@@ -1,0 +1,206 @@
+{
+  "now_utc": "2026-10-30T12:00:00.000Z",
+  "app_id": "privacy-test-app",
+  "environment": "development",
+  "notice_version": "notice_2026_10",
+  "cases": [
+    {
+      "name": "all_denied",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"denied\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "analytics_only",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "analytics_diagnostics",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": true,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "first_party_measurement_opt_out",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"granted\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": true,
+      "advertising_measurement": true,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "adult_tracking_choices",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"granted\",\"cross_app_tracking\":\"granted\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":false,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": true,
+      "advertising_measurement": true,
+      "cross_app_tracking": true
+    },
+    {
+      "name": "unknown_audience_no_tracking",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"granted\",\"cross_app_tracking\":\"granted\"},\"audience\":\"unknown\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":false,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": true,
+      "advertising_measurement": true,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "gpc_blocks_tracking",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"granted\",\"cross_app_tracking\":\"granted\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":true}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": true,
+      "advertising_measurement": true,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "child_conservative_ads_block",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"granted\",\"cross_app_tracking\":\"granted\"},\"audience\":\"under_age_of_consent\",\"parental_authorization\":\"host_verified\",\"sale_or_share_opt_out\":false,\"global_privacy_control\":false}",
+      "valid": true,
+      "analytics": true,
+      "diagnostics": true,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "child_missing_parent",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"granted\",\"advertising_measurement\":\"granted\",\"cross_app_tracking\":\"granted\"},\"audience\":\"under_age_of_consent\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":false,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "wrong_scope",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"other-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "wrong_notice",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"old_notice\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "expired",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-10-30T11:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "invalid_date",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-02-30T12:00:00Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "future_evidence",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-11-01T00:00:00Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "too_long",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2028-01-01T00:00:00Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "invalid_source",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"unknown\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "invalid_uuid",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"not-a-uuid\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "numeric_boolean",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":1,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "extra_field",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false,\"extra\":\"bad\"}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "missing_purpose",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "unknown_purpose",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\",\"email\":\"granted\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":true,\"global_privacy_control\":false}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    },
+    {
+      "name": "inconsistent_gpc",
+      "record_json": "{\"privacy_version\":1,\"decision_id\":\"11111111-1111-4111-8111-111111111111\",\"app_id\":\"privacy-test-app\",\"environment\":\"development\",\"notice_version\":\"notice_2026_10\",\"occurred_at_utc\":\"2026-10-30T12:00:00.000Z\",\"expires_at_utc\":\"2026-11-01T12:00:00.000Z\",\"source\":\"host_ui\",\"purposes\":{\"analytics\":\"granted\",\"diagnostics\":\"denied\",\"advertising_measurement\":\"denied\",\"cross_app_tracking\":\"denied\"},\"audience\":\"adult\",\"parental_authorization\":\"not_provided\",\"sale_or_share_opt_out\":false,\"global_privacy_control\":true}",
+      "valid": false,
+      "analytics": false,
+      "diagnostics": false,
+      "advertising_measurement": false,
+      "cross_app_tracking": false
+    }
+  ]
+}

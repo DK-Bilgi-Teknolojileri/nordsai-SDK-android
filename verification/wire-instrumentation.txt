@@ -1,0 +1,8 @@
+
+ai.nords.sdk.DeviceTest:.
+
+Time: 0.144
+
+OK (1 test)
+
+

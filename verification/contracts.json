@@ -1,0 +1,18 @@
+{
+  "schemas": 8,
+  "events": 19,
+  "unique_mobile_events": 18,
+  "privacy_wire_validated": true,
+  "openapi_local_refs_checked": 5,
+  "result": "passed",
+  "files": [
+    "contracts/features.unity.schema.json",
+    "contracts/receipt.schema.json",
+    "contracts/batch.schema.json",
+    "contracts/config.schema.json",
+    "contracts/features.schema.json",
+    "privacy/decision.schema.json",
+    "privacy/rights-request.schema.json",
+    "privacy/evidence.schema.json"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-02",
+  "sdk_version": "0.1.0-alpha.0",
+  "sdk_name": "android_kotlin",
+  "platform": "Android",
+  "environment": "local fixture + API37 arm64 emulator",
+  "unit": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "customer_http": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "customer_acceptance": {
+    "device": "sdk_gphone64_arm64",
+    "android_api": "37",
+    "checks": [
+      {
+        "name": "fresh install has no consent, identity or telemetry",
+        "passed": true
+      },
+      {
+        "name": "offline event writes commit to Android SQLite",
+        "passed": true
+      },
+      {
+        "name": "SIGKILL preserves installation identity",
+        "passed": true
+      },
+      {
+        "name": "SIGKILL preserves every queued event ID and payload",
+        "passed": true
+      },
+      {
+        "name": "cold process starts a new session",
+        "passed": true
+      },
+      {
+        "name": "native HTTP config fetched and persisted",
+        "passed": true
+      },
+      {
+        "name": "panel actions=false blocks new actions",
+        "passed": true
+      },
+      {
+        "name": "offline cold start uses same cached policy",
+        "passed": true
+      },
+      {
+        "name": "foreground polling applies new panel revision automatically",
+        "passed": true
+      },
+      {
+        "name": "new panel policy permits actions",
+        "passed": true
+      },
+      {
+        "name": "real batch ACK removes durable backlog",
+        "passed": true
+      },
+      {
+        "name": "panel sees native Android SDK identity",
+        "passed": true
+      },
+      {
+        "name": "same local panel groups by app/environment/sdk",
+        "passed": true
+      },
+      {
+        "name": "Application lifecycle detects Home/background without manual SDK call",
+        "passed": true
+      },
+      {
+        "name": "background time never increases foreground usage",
+        "passed": true
+      },
+      {
+        "name": "503 preserves backlog",
+        "passed": true
+      },
+      {
+        "name": "revoke removes identity, backlog and feature cache",
+        "passed": true
+      },
+      {
+        "name": "revoke cleanup survives SIGKILL",
+        "passed": true
+      },
+      {
+        "name": "regrant creates a different installation",
+        "passed": true
+      },
+      {
+        "name": "managed grant emits common privacy proof on every event",
+        "passed": true
+      },
+      {
+        "name": "host evidence fixture commits authenticated decision",
+        "passed": true
+      },
+      {
+        "name": "authenticated access request completes against fixture",
+        "passed": true
+      },
+      {
+        "name": "managed decision and identity restore after SIGKILL",
+        "passed": true
+      },
+      {
+        "name": "legacy emergency revoke cannot restore managed grant",
+        "passed": true
+      }
+    ],
+    "passed": 24,
+    "failed": 0,
+    "source_dependency": "ai.nords:nordsai-android:0.1.0-alpha.0 via Maven, no project(:sdk)"
+  },
+  "collector": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0
+  },
+  "contracts": {
+    "schemas": 8,
+    "events": 19,
+    "unique_mobile_events": 18,
+    "privacy_wire_validated": true,
+    "openapi_local_refs_checked": 5,
+    "result": "passed",
+    "files": [
+      "contracts/features.unity.schema.json",
+      "contracts/receipt.schema.json",
+      "contracts/batch.schema.json",
+      "contracts/config.schema.json",
+      "contracts/features.schema.json",
+      "privacy/decision.schema.json",
+      "privacy/rights-request.schema.json",
+      "privacy/evidence.schema.json"
+    ]
+  },
+  "customer_release": {
+    "result": "passed",
+    "r8_minified": true,
+    "signature": "local Android debug key, emulator smoke only",
+    "production_signing": false,
+    "debug_probes_absent": true,
+    "cleartext_override_absent": true,
+    "launched_activity": "ai.nords.customer/.MainActivity",
+    "source_apk": "customer/app/build/outputs/apk/release/app-release-unsigned.apk"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 3,
+    "note": "Pinned Gradle/OkHttp/test JSON have newer available versions."
+  },
+  "zip_consumer": {
+    "result": "passed",
+    "source": "extracted release/customer",
+    "repository": "extracted release/maven",
+    "dependency": "ai.nords:nordsai-android:0.1.0-alpha.0",
+    "source_project_dependency": false,
+    "aar_sha256": "7cdb26c675e861920b4a392d52b6abd9d334fc4d635d1ad44f7333521600f24a",
+    "manifest_checksums_verified": true,
+    "debug_apk_built": true
+  },
+  "limitations": [
+    "Company production backend/panel not connected by design",
+    "No physical Android/OEM or API26 runtime acceptance",
+    "No store submission or production signing",
+    "Evidence/rights transport and provider engines belong to host/backend"
+  ]
+}

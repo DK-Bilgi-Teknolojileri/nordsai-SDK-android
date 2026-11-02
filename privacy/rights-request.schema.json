@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nords DataRightsRequest v1",
+  "type": "object",
+  "properties": {
+    "request_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "sdk_name": {
+      "enum": [
+        "unity",
+        "react_native",
+        "ios_swift",
+        "android_kotlin"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "access",
+        "erase"
+      ]
+    },
+    "requested_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "installation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "privacy_decision_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "request_version",
+    "request_id",
+    "app_id",
+    "environment",
+    "sdk_name",
+    "kind",
+    "requested_at_utc",
+    "installation_id",
+    "privacy_decision_id"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "installation_id": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "properties": {
+        "privacy_decision_id": {
+          "type": "string"
+        }
+      }
+    }
+  ]
+}

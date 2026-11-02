@@ -1,0 +1,34 @@
+{
+  "source": "Actual SDK decision and installation read from ai.nords.sample app-private storage",
+  "evidence": {
+    "evidence_version": 1,
+    "decision": {
+      "privacy_version": 1,
+      "decision_id": "758e2034-a8fa-4e4e-986c-0a34f5452d9d",
+      "app_id": "test-app",
+      "environment": "development",
+      "notice_version": "demo-v1",
+      "occurred_at_utc": "2026-11-02T05:31:40.061Z",
+      "expires_at_utc": "2026-11-03T05:31:40.061Z",
+      "source": "host_ui",
+      "purposes": {
+        "analytics": "granted",
+        "diagnostics": "denied",
+        "advertising_measurement": "denied",
+        "cross_app_tracking": "denied"
+      },
+      "audience": "unknown",
+      "parental_authorization": "not_provided",
+      "sale_or_share_opt_out": true,
+      "global_privacy_control": false
+    },
+    "installation_id": "3d8f8f60-9d26-420d-aca4-79a071d3030d",
+    "supersedes_decision_id": null,
+    "previous_installation_id": null
+  },
+  "ack": {
+    "decision_id": "758e2034-a8fa-4e4e-986c-0a34f5452d9d",
+    "status": "recorded"
+  },
+  "analytics_events_sent_by_helper": 0
+}

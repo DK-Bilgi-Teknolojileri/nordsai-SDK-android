@@ -1,0 +1,433 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NordsAI shared ingestion and SDK feature policy",
+    "version": "0.6.0-alpha.0+android-kotlin.1",
+    "description": "Shared contract for Unity, React Native, native Swift and native Android/Kotlin. Ingestion protocol 1, event schemas 1/2/3, mobile usage v1, feature config/catalog v1. android_kotlin uses mobile schema 3. Company backend routes require integration by the backend developer."
+  },
+  "servers": [
+    {
+      "url": "https://ingest.example.com",
+      "description": "Replace with deployed collector origin"
+    }
+  ],
+  "security": [
+    {
+      "PublicSdkKey": []
+    },
+    {
+      "UnityProjectKey": []
+    }
+  ],
+  "paths": {
+    "/v1/event-batches": {
+      "post": {
+        "operationId": "ingestEventBatch",
+        "summary": "Durably ingest and acknowledge up to 100 events / 256 KiB UTF-8",
+        "description": "200 requires exactly one accepted or rejected entry for every event ID, no duplicates/extra IDs. ACK only after commit or a confirmed identical duplicate. unsupported_schema causes the SDK to retain the entire batch. Partial malformed receipts retain the entire batch. Validate cumulative usage arithmetic as well as JSON Schema. Keys must allow every event project/environment.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventBatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Complete durable receipt.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request envelope; retain the complete queue."
+          },
+          "401": {
+            "description": "Unknown public key; stop delivery until reconfigured."
+          },
+          "403": {
+            "description": "Key does not permit project/environment; stop delivery."
+          },
+          "413": {
+            "description": "Request exceeds ingestion size; split without changing event IDs."
+          },
+          "429": {
+            "description": "Rate limited; Retry-After in seconds or HTTP date."
+          },
+          "503": {
+            "description": "Transient backend failure; retry unchanged events."
+          }
+        }
+      }
+    },
+    "/v1/sdk-config": {
+      "get": {
+        "operationId": "getSdkFeatureConfig",
+        "summary": "Read the current platform-compatible feature policy",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "development",
+                "staging",
+                "production"
+              ]
+            }
+          },
+          {
+            "name": "sdk_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "react_native",
+                "unity",
+                "ios_swift",
+                "android_kotlin"
+              ]
+            }
+          },
+          {
+            "name": "catalog_version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "const": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped unexpired policy, no credentials/user data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/UnityFeatureConfig"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FeatureConfig"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown SDK key."
+          },
+          "403": {
+            "description": "Key scope mismatch."
+          },
+          "404": {
+            "description": "No policy published; client keeps local/required-policy behavior."
+          },
+          "503": {
+            "description": "Unavailable; no policy applied."
+          }
+        }
+      }
+    },
+    "/v1/sdk-capabilities": {
+      "get": {
+        "operationId": "getSdkCapabilityCatalog",
+        "summary": "Serve the versioned capabilities.json used to render panel controls",
+        "responses": {
+          "200": {
+            "description": "Catalog with per-platform implementation and provider requirements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/apps/{app_id}/sdk-config/{environment}": {
+      "put": {
+        "operationId": "publishSdkFeaturePolicy",
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ],
+        "summary": "Publish a reviewed, validated feature config revision",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "development",
+                "staging",
+                "production"
+              ]
+            }
+          },
+          {
+            "name": "sdk_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "react_native",
+                "unity",
+                "ios_swift",
+                "android_kotlin"
+              ],
+              "default": "react_native"
+            },
+            "description": "Defaults to React Native for existing admin clients. Unity policy has its own revision/head."
+          }
+        ],
+        "description": "Authorize tenant/app ownership. SDK target is selected by the admin app target or sdk_name query. Validate with the matching mobile (React Native/ios_swift) or Unity feature schema. CAS immutable revisions and audit actor/reason. Unknown/unavailable modules cannot be enabled. Consent, queue and sessions remain required.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/FeatureConfig"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UnityFeatureConfig"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Published config revision.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/FeatureConfig"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UnityFeatureConfig"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login required."
+          },
+          "403": {
+            "description": "Tenant/project access denied."
+          },
+          "409": {
+            "description": "Revision conflict."
+          },
+          "422": {
+            "description": "Invalid policy or unavailable module."
+          }
+        }
+      }
+    },
+    "/v1/config": {
+      "get": {
+        "operationId": "getUnityLegacyConfig",
+        "summary": "Unity typed values and experiments; separate from shared feature policy",
+        "security": [
+          {
+            "UnityProjectKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped legacy config; UTC expiry at most 30 days ahead.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnityLegacyConfig"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown key"
+          },
+          "403": {
+            "description": "Key scope mismatch"
+          },
+          "404": {
+            "description": "No legacy config published"
+          }
+        }
+      }
+    },
+    "/v1/connection-test": {
+      "post": {
+        "operationId": "testUnitySdkConnection",
+        "summary": "Unity editor key/scope probe; creates no event or installation",
+        "security": [
+          {
+            "UnityProjectKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "game_id",
+                  "environment"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "game_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "environment": {
+                    "enum": [
+                      "development",
+                      "staging",
+                      "production"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Key scope is valid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "game_id",
+                    "environment",
+                    "protocol_version"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "connected"
+                    },
+                    "game_id": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "enum": [
+                        "development",
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "protocol_version": {
+                      "const": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown key"
+          },
+          "403": {
+            "description": "Key scope mismatch"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "PublicSdkKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Nords-Public-Key",
+        "description": "Public app/environment scoped ingestion key. Never an admin secret; does not prove store purchase or event authenticity."
+      },
+      "AdminSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authenticated tenant administrator session; never embedded in apps."
+      },
+      "UnityProjectKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Nords-Project-Key",
+        "description": "Unity public app/environment key. Same scoped registry as PublicSdkKey; conflicting/multiple key headers must be rejected."
+      }
+    },
+    "schemas": {
+      "EventBatch": {
+        "$ref": "./batch.schema.json"
+      },
+      "BatchReceipt": {
+        "$ref": "./receipt.schema.json"
+      },
+      "FeatureConfig": {
+        "$ref": "./features.schema.json"
+      },
+      "CapabilityCatalog": {
+        "type": "object",
+        "required": [
+          "catalog_version",
+          "config_version",
+          "event_schemas",
+          "features"
+        ],
+        "additionalProperties": true
+      },
+      "UnityFeatureConfig": {
+        "$ref": "./features.unity.schema.json"
+      },
+      "UnityLegacyConfig": {
+        "$ref": "./config.schema.json"
+      }
+    }
+  }
+}

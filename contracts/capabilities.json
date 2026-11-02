@@ -1,0 +1,979 @@
+{
+  "catalog_version": 1,
+  "config_version": 1,
+  "event_schemas": {
+    "unity": [
+      1,
+      2
+    ],
+    "react_native": [
+      3
+    ],
+    "ios_swift": [
+      3
+    ],
+    "android_kotlin": [
+      3
+    ]
+  },
+  "project_identifier": {
+    "panel": "app_id",
+    "event_wire": "game_id",
+    "note": "game_id is a platform-neutral project identifier retained for Unity compatibility."
+  },
+  "features": [
+    {
+      "id": "consent",
+      "title": "İzin ve veri temizliği",
+      "required": true,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": []
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        }
+      },
+      "event_names": [],
+      "requirements": [],
+      "dependencies": []
+    },
+    {
+      "id": "identity_queue",
+      "title": "Kalıcı kimlik ve olay kuyruğu",
+      "required": true,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": []
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        }
+      },
+      "event_names": [],
+      "requirements": [],
+      "dependencies": []
+    },
+    {
+      "id": "sessions",
+      "title": "Oturum ve kullanım süresi",
+      "required": true,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "session_start",
+            "session_activity",
+            "session_end"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": false,
+          "event_names": [
+            "session_start",
+            "session_activity",
+            "session_end"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "session_start",
+            "session_activity",
+            "session_end"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "session_start",
+            "session_activity",
+            "session_end"
+          ]
+        }
+      },
+      "event_names": [
+        "session_start",
+        "session_activity",
+        "session_end"
+      ],
+      "requirements": [],
+      "dependencies": []
+    },
+    {
+      "id": "app_lifecycle",
+      "title": "Uygulama açılışı",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "app_open"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "first_open",
+            "first_observed",
+            "game_start"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "app_open"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "app_open"
+          ]
+        }
+      },
+      "event_names": [
+        "app_open"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "screens",
+      "title": "Ekran görüntüleme",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "screen_view"
+          ]
+        },
+        "unity": {
+          "status": "not_available",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "screen_view"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "screen_view"
+          ]
+        }
+      },
+      "event_names": [
+        "screen_view"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Kullanıcı aksiyonları",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "action"
+          ]
+        },
+        "unity": {
+          "status": "not_available",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "action"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "action"
+          ]
+        }
+      },
+      "event_names": [
+        "action"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "title": "Onboarding akışı",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "onboarding_start",
+            "onboarding_step_complete",
+            "onboarding_complete",
+            "onboarding_abandon"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "tutorial_start",
+            "tutorial_step_complete",
+            "tutorial_complete",
+            "tutorial_quit"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "onboarding_start",
+            "onboarding_step_complete",
+            "onboarding_complete",
+            "onboarding_abandon"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "onboarding_start",
+            "onboarding_step_complete",
+            "onboarding_complete",
+            "onboarding_abandon"
+          ]
+        }
+      },
+      "event_names": [
+        "onboarding_start",
+        "onboarding_step_complete",
+        "onboarding_complete",
+        "onboarding_abandon"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "custom_events",
+      "title": "Özel olaylar",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "custom_event"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "custom_event"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "custom_event"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "custom_event"
+          ]
+        }
+      },
+      "event_names": [
+        "custom_event"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "loading",
+      "title": "Yükleme süreleri",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "loading_summary"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "loading_summary"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "loading_summary"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "loading_summary"
+          ]
+        }
+      },
+      "event_names": [
+        "loading_summary"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "handled_errors",
+      "title": "Kontrollü hata raporu",
+      "required": false,
+      "default_enabled": true,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "handled_error"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "handled_error"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "handled_error"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "handled_error"
+          ]
+        }
+      },
+      "event_names": [
+        "handled_error"
+      ],
+      "requirements": [],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "purchases",
+      "title": "Satın alma raporları",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "purchase_reported"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "purchase_reported"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "purchase_reported"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "purchase_reported"
+          ]
+        }
+      },
+      "event_names": [
+        "purchase_reported"
+      ],
+      "requirements": [
+        "host_billing_callback"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "ad_revenue",
+      "title": "Reklam gelir raporları",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "ad_revenue_reported"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "ad_request",
+            "ad_impression",
+            "ad_failed",
+            "ad_reward_granted"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "ad_revenue_reported"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "ad_revenue_reported"
+          ]
+        }
+      },
+      "event_names": [
+        "ad_revenue_reported"
+      ],
+      "requirements": [
+        "host_ad_revenue_callback"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "attribution",
+      "title": "Attribution sonucu raporu",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "attribution_reported"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "attribution_reported"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "attribution_reported"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "attribution_reported"
+          ]
+        }
+      },
+      "event_names": [
+        "attribution_reported"
+      ],
+      "requirements": [
+        "host_attribution_callback"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "deep_links",
+      "title": "Güvenli route açılışı raporu",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "deep_link_opened"
+          ]
+        },
+        "unity": {
+          "status": "not_available",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "deep_link_opened"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "deep_link_opened"
+          ]
+        }
+      },
+      "event_names": [
+        "deep_link_opened"
+      ],
+      "requirements": [
+        "host_link_router"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "experiments",
+      "title": "Deney gösterimi raporu",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "implemented",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": [
+            "experiment_exposure"
+          ]
+        },
+        "unity": {
+          "status": "implemented",
+          "remote_toggle_supported": true,
+          "event_names": [
+            "experiment_exposure"
+          ],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Shared feature policy v1; local consent and provider opt-ins remain authoritative."
+        },
+        "ios_swift": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "experiment_exposure"
+          ]
+        },
+        "android_kotlin": {
+          "status": "implemented",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": [
+            "experiment_exposure"
+          ]
+        }
+      },
+      "event_names": [
+        "experiment_exposure"
+      ],
+      "requirements": [
+        "backend_assignment"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "ad_mediation",
+      "title": "Gerçek reklam yükleme/gösterme",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "provider_required",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": []
+        },
+        "unity": {
+          "status": "provider_required",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "provider_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        },
+        "android_kotlin": {
+          "status": "provider_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        }
+      },
+      "event_names": [],
+      "requirements": [
+        "native_ad_sdk",
+        "ad_network_accounts",
+        "ad_units"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "attribution_service",
+      "title": "Install attribution ve deferred deep link",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "provider_required",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": []
+        },
+        "unity": {
+          "status": "provider_required",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "provider_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        },
+        "android_kotlin": {
+          "status": "provider_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        }
+      },
+      "event_names": [],
+      "requirements": [
+        "mmp_native_sdk",
+        "attribution_backend",
+        "tracking_links"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "purchase_verification",
+      "title": "Mağaza satın alma doğrulaması",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "backend_required",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": []
+        },
+        "unity": {
+          "status": "backend_required",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "backend_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        },
+        "android_kotlin": {
+          "status": "backend_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        }
+      },
+      "event_names": [],
+      "requirements": [
+        "app_store_server_api",
+        "google_play_developer_api"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    },
+    {
+      "id": "native_crashes",
+      "title": "Native crash toplama",
+      "required": false,
+      "default_enabled": false,
+      "platforms": {
+        "react_native": {
+          "status": "provider_required",
+          "minimum_sdk": "0.4.0-alpha.0",
+          "event_names": []
+        },
+        "unity": {
+          "status": "not_available",
+          "remote_toggle_supported": false,
+          "event_names": [],
+          "minimum_sdk": "0.3.0-preview.1",
+          "note": "Not enabled by the shared policy; requires the specified provider/backend or a future Unity API."
+        },
+        "ios_swift": {
+          "status": "provider_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        },
+        "android_kotlin": {
+          "status": "provider_required",
+          "minimum_sdk": "0.1.0-alpha.0",
+          "event_names": []
+        }
+      },
+      "event_names": [],
+      "requirements": [
+        "native_crash_sdk"
+      ],
+      "dependencies": [
+        "consent",
+        "identity_queue",
+        "sessions"
+      ]
+    }
+  ],
+  "platform_features": {
+    "unity": [
+      {
+        "id": "progression",
+        "title": "Level ve oyun ilerlemesi",
+        "required": false,
+        "default_enabled": true,
+        "event_names": [
+          "level_start",
+          "level_complete",
+          "level_fail",
+          "level_quit"
+        ],
+        "requirements": [],
+        "dependencies": [
+          "sessions"
+        ],
+        "platforms": {
+          "unity": {
+            "status": "implemented",
+            "minimum_sdk": "0.3.0-preview.1",
+            "remote_toggle_supported": true,
+            "event_names": [
+              "level_start",
+              "level_complete",
+              "level_fail",
+              "level_quit"
+            ]
+          }
+        }
+      },
+      {
+        "id": "economy",
+        "title": "Oyun ekonomisi raporları",
+        "required": false,
+        "default_enabled": true,
+        "event_names": [
+          "economy_source",
+          "economy_sink"
+        ],
+        "requirements": [
+          "host_economy_events"
+        ],
+        "dependencies": [
+          "sessions"
+        ],
+        "platforms": {
+          "unity": {
+            "status": "implemented",
+            "minimum_sdk": "0.3.0-preview.1",
+            "remote_toggle_supported": true,
+            "event_names": [
+              "economy_source",
+              "economy_sink"
+            ]
+          }
+        }
+      },
+      {
+        "id": "performance",
+        "title": "Unity performans ölçümleri",
+        "required": false,
+        "default_enabled": false,
+        "event_names": [
+          "performance_summary"
+        ],
+        "requirements": [
+          "local_capture_performance_opt_in"
+        ],
+        "dependencies": [
+          "sessions"
+        ],
+        "platforms": {
+          "unity": {
+            "status": "implemented",
+            "minimum_sdk": "0.3.0-preview.1",
+            "remote_toggle_supported": true,
+            "event_names": [
+              "performance_summary"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
