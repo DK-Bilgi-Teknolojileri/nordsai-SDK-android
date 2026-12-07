@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 VERSION='0.1.0-alpha.0'
 NAME=f'nordsai-android-sdk-{VERSION}'
+SOURCE_EXCLUDES=('__pycache__','*.pyc','build','.gradle','.kotlin','local.properties',
+                 'gradle-daemon-jvm.properties','*.asc','*.gpg','*.pgp','*.kbx','*.jks','*.keystore','.env','.env.*')
 
 def main():
     stage=ROOT/'output'/NAME
@@ -16,9 +18,12 @@ def main():
     for name in ('README.md','CHANGELOG.md','NOTICE'):
         shutil.copy2(ROOT/name,stage/name)
     for name in ('docs','contracts','privacy','verification','tools','gradle'):
-        shutil.copytree(ROOT/name,stage/name,ignore=shutil.ignore_patterns('__pycache__','*.pyc','gradle-daemon-jvm.properties'))
+        shutil.copytree(ROOT/name,stage/name,ignore=shutil.ignore_patterns(*SOURCE_EXCLUDES))
+    # Only the public metadata template belongs in a customer distribution.
+    (stage/'publishing').mkdir()
+    shutil.copy2(ROOT/'publishing/central.json.example',stage/'publishing/central.json.example')
     for name in ('sdk','sample','customer'):
-        shutil.copytree(ROOT/name,stage/name,ignore=shutil.ignore_patterns('build','.gradle','.kotlin','local.properties'))
+        shutil.copytree(ROOT/name,stage/name,ignore=shutil.ignore_patterns(*SOURCE_EXCLUDES))
     for name in ('settings.gradle.kts','build.gradle.kts','gradle.properties','gradlew','gradlew.bat','.gitignore','.gitattributes'):
         shutil.copy2(ROOT/name,stage/name)
     shutil.copytree(ROOT/'build/maven',stage/'maven')

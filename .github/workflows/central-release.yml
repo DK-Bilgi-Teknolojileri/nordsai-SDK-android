@@ -1,0 +1,88 @@
+name: Prepare Maven Central release
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_to_portal:
+        description: Upload as USER_MANAGED for Portal validation (does not publish)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nordsai-central-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    environment: maven-central
+    timeout-minutes: 30
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      NORDS_POM_LICENSE_NAME: ${{ vars.NORDS_POM_LICENSE_NAME }}
+      NORDS_POM_LICENSE_URL: ${{ vars.NORDS_POM_LICENSE_URL }}
+      NORDS_POM_DEVELOPER_NAME: ${{ vars.NORDS_POM_DEVELOPER_NAME }}
+      NORDS_POM_DEVELOPER_EMAIL: ${{ vars.NORDS_POM_DEVELOPER_EMAIL }}
+      NORDS_SIGNING_FINGERPRINT: ${{ vars.NORDS_SIGNING_FINGERPRINT }}
+      NORDS_SIGNING_PUBLIC_KEY: ${{ vars.NORDS_SIGNING_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install Java
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0' 'build-tools;37.0.0'
+          gpg --version
+      - name: Run SDK unit tests
+        run: ./gradlew --no-daemon --no-configuration-cache :sdk:testDebugUnitTest
+      - name: Prepare public verification key
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          Path(os.environ['RUNNER_TEMP'], 'nords-public.asc').write_text(os.environ['NORDS_SIGNING_PUBLIC_KEY'])
+          PY
+      - name: Build and verify signed bundle
+        env:
+          NORDS_SIGNING_KEY: ${{ secrets.NORDS_SIGNING_KEY }}
+          NORDS_SIGNING_PASSWORD: ${{ secrets.NORDS_SIGNING_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/central_release.py build \
+            --public-key "$RUNNER_TEMP/nords-public.asc" \
+            --fingerprint "$NORDS_SIGNING_FINGERPRINT"
+      - name: Publication regression tests
+        env:
+          NORDS_CENTRAL_TEST_PUBLIC_KEY: ${{ runner.temp }}/nords-public.asc
+          NORDS_CENTRAL_TEST_FINGERPRINT: ${{ vars.NORDS_SIGNING_FINGERPRINT }}
+        run: python3 tools/test_central_release.py
+      - name: Upload to Portal for validation
+        if: ${{ inputs.upload_to_portal }}
+        env:
+          NORDS_CENTRAL_USERNAME: ${{ secrets.NORDS_CENTRAL_USERNAME }}
+          NORDS_CENTRAL_PASSWORD: ${{ secrets.NORDS_CENTRAL_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/central_release.py upload \
+            --public-key "$RUNNER_TEMP/nords-public.asc" \
+            --fingerprint "$NORDS_SIGNING_FINGERPRINT"
+      - name: Save verified publication bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nordsai-central-release
+          path: output/central/
+          if-no-files-found: error
+          retention-days: 14

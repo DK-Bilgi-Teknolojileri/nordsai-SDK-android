@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-04",
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "test_only_ephemeral_key": true,
+  "production_key_created": false,
+  "portal_contacted": false,
+  "published": false,
+  "signed_artifacts": 5,
+  "checksums": 20,
+  "scope": "Real Gradle signing/staging/bundle plus negative verification and mocked Portal HTTP contract",
+  "sdk_unit_tests": {
+    "tests": 14,
+    "failures": 0
+  },
+  "unsigned_local_maven_build": "passed",
+  "independent_maven_consumer_build": "passed",
+  "workflow_actionlint": "passed",
+  "source_archive_secret_file_filter": "passed",
+  "linux_ci_executed": false,
+  "permanent_key_and_account_owner": "backend/release team"
+}

@@ -1,5 +1,10 @@
 # Unity / React Native / Swift / Kotlin ortak sözleşmeleri
 
+<!-- nordsai-shared-backend-contract:start -->
+> **11 Kasım 2026 — Ortak backend contract paketi 1.0.0:** Unity, React Native, Swift ve Kotlin için backend'e verilecek güncel sözleşme [ortak devir giriş sayfasındadır](../docs/shared-backend-contract.md).
+> Bu belgedeki platform/ürün ayrıntıları korunur; backend wire/API sözleşmesinde birleşik paket önceliklidir. Eski “tek ana rehber” ve endpoint durum ifadeleri ilgili tarihin kaydıdır. Yerel client şemaları bütün ailelerin server validator'ı olarak kullanılmamalıdır.
+<!-- nordsai-shared-backend-contract:end -->
+
 Protocol1, mobil event schema3, usage1, feature config/catalog1. Unity schema1/2 korunur. Mobil aile enum'u react_native | ios_swift | android_kotlin'dir. Kotlin platformu Android'dir; platform SDK ailesi değildir.
 
 - batch.schema.json: ortak batch/event/typed attribute/usage şeması.

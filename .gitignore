@@ -11,3 +11,14 @@ output/
 
 # Android Studio generated daemon JVM preference
 /gradle/gradle-daemon-jvm.properties
+
+# Publication identity stays outside the release archives and Git.
+/publishing/central.json
+*.asc
+*.gpg
+*.pgp
+*.kbx
+*.jks
+*.keystore
+.env
+.env.*

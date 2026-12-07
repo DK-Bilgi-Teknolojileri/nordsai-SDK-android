@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — yayın hazırlığı, 2026-11-04
+
+- Opt-in PGP signing, Central POM metadata’sı ve müşteri rehberlerini içeren documentation JAR.
+- Fingerprint-pinned GnuPG verification, beş artifact/20 checksum ve tek GAV Central ZIP’i.
+- Manuel USER_MANAGED Portal upload; test/placeholder metadata engeli, CI ve backend/release rehberi.
+- Geçici test anahtarıyla gerçek publication/regression; production anahtarı veya public yayın yok.
+
 ## 0.1.0-alpha.0 — 2026-11-02
 
 - Native Kotlin Android library; API26+, Maven/AAR/sources dağıtımı.

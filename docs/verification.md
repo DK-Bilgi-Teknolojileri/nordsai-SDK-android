@@ -1,5 +1,11 @@
 # Android doğrulama raporu — 2 Kasım 2026
 
+**4 Kasım 2026 yayın hazırlığı eki:** [İmzalı Maven yayın rehberi](maven-central-publishing.md)
+ve [publication regression raporu](../verification/central-publishing.json). Geçici anahtarla gerçek
+Gradle signing/bundle ve 14 negatif/pozitif regression testi geçti; 14 SDK unit testi ve yerel Maven
+consumer build’i ayrıca doğrulandı. Central/hesap/keyserver ve Linux CI çalıştırılmadı; public yayın yok.
+Aşağıdaki cihaz kabulü 2 Kasım tarihli özgün runtime kanıtıdır.
+
 NordsAI Kotlin0.1.0-alpha.0. Son ölçümün makine raporu verification/summary.json; JUnit XML, fixture JSON ve emulator ekran görüntüleri verification/ altındadır. Dağıtım SHA-256 değerleri releases/ altında üretilir.
 
 | Kontrol | Sonuç | Kanıt |

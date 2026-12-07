@@ -1,5 +1,10 @@
 # Ortak privacy v1 — Android Kotlin eki
 
+<!-- nordsai-shared-backend-contract:start -->
+> **11 Kasım 2026 — Ortak backend contract paketi 1.0.0:** Unity, React Native, Swift ve Kotlin için backend'e verilecek güncel sözleşme [ortak devir giriş sayfasındadır](../docs/shared-backend-contract.md).
+> Bu belgedeki platform/ürün ayrıntıları korunur; backend wire/API sözleşmesinde birleşik paket önceliklidir. Eski “tek ana rehber” ve endpoint durum ifadeleri ilgili tarihin kaydıdır. Yerel client şemaları bütün ailelerin server validator'ı olarak kullanılmamalıdır.
+<!-- nordsai-shared-backend-contract:end -->
+
 Decision ve evidence gövdeleri Swift/RN/Unity privacy1 ile aynıdır. Rights request sdk_name enum'una android_kotlin eklenmiştir. SDK nords_privacy_id attribute'unu kendisi yazar; host bu alanı değiştiremez.
 
 SDK authenticated evidence veya rights isteği göndermez. updatePrivacy sonucu host outbox'a yazılır; makeDataRightsRequest yalnız gövde oluşturur. Android tracking authorization not_applicable'dır. Tam host akışı: ../docs/privacy-integration.md ve ../docs/backend-panel-handoff.md.

@@ -1,5 +1,10 @@
 # Ortak Unity / React Native / Swift / Kotlin backend ve panel devri
 
+<!-- nordsai-shared-backend-contract:start -->
+> **11 Kasım 2026 — Ortak backend contract paketi 1.0.0:** Unity, React Native, Swift ve Kotlin için backend'e verilecek güncel sözleşme [ortak devir giriş sayfasındadır](shared-backend-contract.md).
+> Bu belgedeki platform/ürün ayrıntıları korunur; backend wire/API sözleşmesinde birleşik paket önceliklidir. Eski “tek ana rehber” ve endpoint durum ifadeleri ilgili tarihin kaydıdır. Yerel client şemaları bütün ailelerin server validator'ı olarak kullanılmamalıdır.
+<!-- nordsai-shared-backend-contract:end -->
+
 2 Kasım 2026 · Kotlin0.1.0-alpha.0 · sdk_name=android_kotlin · platform=Android.
 
 Bu rehber ortak planın Kotlin'i kapsayan birleştirilmiş güncellemesidir. Referans depolarda değişiklik veya production deployment yapılmadı. Şirketin .NET8 backend'inde SDK ingest/config endpointleri bulunmadı. Unity'nin ayrı .NET10 pilotu, Swift/RN collector'ları şirket API'sinin yerine geçmez. Backend geliştiricisi aşağıdaki sözleşmeleri kendi auth/storage/panel katmanına bağlayacaktır.
@@ -73,3 +78,12 @@ Kotlin/RN/Swift ortak dashboard screen/action/onboarding/session/daily active g�
 Event/evidence/log retention, backup TTL, rights SLA, silme ve restore suppression açık production config'i olmalıdır. Yerel purge sunucudaki veriyi silmez. Production silme raw/derived/export/cache/downstream ve backup restore kapsamını içerir.
 
 Yerel fixture mobil sözleşme, scoped event dedup/durable ACK, basit config revision/panel, authenticated fixture-subject evidence/access/erase kabulünü çalıştırır. Tenant sistemi, gerçek auth/key yönetimi, dağıtık transaction/projection, notice registry, worker cleanup, DPA veya production retention uygulanmış değildir. Sabit fixture subject/key production'da kullanılmaz. Şirket endpointleri hazır olduğunda aynı wire fixture ve negatif testleri gerçek .NET8 servisine uyarlayın; HTTPS, gerçek key rotation, offline/restart/revoke ve tenant izolasyonunu tekrar kabul edin.
+
+## İmzalı SDK yayını — 4 Kasım 2026
+
+[Maven yayın ve backend/release devri](maven-central-publishing.md), PGP signing, Central bundle,
+CI variables/secrets ve hesap/namespace/lisans adımlarını açıklar. Kullanıcı bu kimlik bilgilerini
+backend/release ekibine bıraktı. Teknik akış geçici anahtarla doğrulandı; production anahtarı,
+Central hesabı/Publisher planı, DNS doğrulaması ve public yayın henüz tamamlanmadı. Bu işler
+ingestion/backend geliştirmesinden bağımsız release kapsamıdır. Kendi HTTPS Maven repository’miz
+mevcut dağıtım seçeneğidir; SDK boyutu Maven Central kullanma zorunluluğu oluşturmaz.

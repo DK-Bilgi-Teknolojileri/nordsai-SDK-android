@@ -1,10 +1,20 @@
 # NordsAI Android / Kotlin SDK
 
+<!-- nordsai-shared-backend-contract:start -->
+> **11 Kasım 2026 — Ortak backend contract paketi 1.0.0:** Unity, React Native, Swift ve Kotlin için backend'e verilecek güncel sözleşme [ortak devir giriş sayfasındadır](docs/shared-backend-contract.md).
+> Bu belgedeki platform/ürün ayrıntıları korunur; backend wire/API sözleşmesinde birleşik paket önceliklidir. Eski “tek ana rehber” ve endpoint durum ifadeleri ilgili tarihin kaydıdır. Yerel client şemaları bütün ailelerin server validator'ı olarak kullanılmamalıdır.
+<!-- nordsai-shared-backend-contract:end -->
+
 Native Android library · `ai.nords:nordsai-android:0.1.0-alpha.0` · Android API 26+ · Kotlin / Java 17.
 
 Unity, React Native ve native Swift ile aynı ingestion protocol 1, mobil event schema 3, usage v1 ve feature config v1 sözleşmeleri kullanılır. SDK ailesi **android_kotlin**, platform **Android**. Yerel collector ve ortak backend/panel devri dahildir. Şirketin gerçek backend bağlantısını backend geliştiricisi yapacaktır.
 
 ## Dağıtım ve kurulum
+
+İmzalı yayın hazırlığı: [Maven Central / backend-release devir rehberi](docs/maven-central-publishing.md).
+PGP signing, dokümantasyon JAR’ı, bundle verification ve manuel CI akışı hazırdır; hesap/namespace,
+lisans, kalıcı yayıncı anahtarı ve gerçek Portal yayını backend/release ekibindedir.
+Yerel Maven/AAR build’i signing secret gerektirmez.
 
 Teslim ZIP'i `releases/` altındadır. ZIP içinde `maven/`, standalone AAR, kaynak JAR, demo APK, bağımsız müşteri uygulaması, sözleşmeler, rehberler ve test kanıtları bulunur. Maven Central'a yayımlanmış bir sürüm olduğu iddia edilmez. ZIP'teki Maven dizinini kuruluş Maven sunucunuza yükleyin veya yerel klasör olarak ekleyin:
 
