@@ -2,7 +2,7 @@ import org.gradle.plugins.signing.Sign
 
 plugins { id("com.android.library"); id("maven-publish"); signing }
 group = providers.gradleProperty("nordsMavenGroup").orElse("ai.nords").get()
-version = "0.1.0-alpha.0"
+version = "0.1.0-alpha.1"
 
 // Ordinary local Maven/AAR builds never require a publishing identity or private key.
 val centralRelease = providers.gradleProperty("nordsCentralRelease").orNull == "true"
@@ -58,7 +58,7 @@ afterEvaluate {
                 artifactId = "nordsai-android"
                 artifact(javadocJar)
                 pom {
-                    name.set("NordsAI Android SDK")
+                    name.set("NordsSDK for Android")
                     description.set("Native Kotlin telemetry and shared feature policy client")
                     url.set(repositoryUrl)
                     if (centralRelease) {

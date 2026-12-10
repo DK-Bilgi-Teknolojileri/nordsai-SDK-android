@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.1 — 2026-12-10
+
+- Add an optional Meta App Events adapter and Kotlin host example. The host installs the official Meta SDK.
+- Use English labels in the SDK demo.
+
 ## Unreleased — yayın hazırlığı, 2026-11-04
 
 - Opt-in PGP signing, Central POM metadata’sı ve müşteri rehberlerini içeren documentation JAR.

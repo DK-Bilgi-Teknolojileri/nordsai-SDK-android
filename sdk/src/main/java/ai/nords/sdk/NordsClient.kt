@@ -62,7 +62,7 @@ class NordsClient internal constructor(
     }
     companion object {
         const val SDK_NAME = "android_kotlin"
-        const val SDK_VERSION = "0.1.0-alpha.0"
+        const val SDK_VERSION = "0.1.0-alpha.1"
         @JvmStatic fun create(context: Context, options: NordsOptions, delivery: DeliveryOptions? = null): NordsClient =
             NordsClient(context, options, delivery, SystemNordsClock, HttpTransport(), true)
     }

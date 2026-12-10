@@ -110,7 +110,7 @@ def main():
     adb('shell','am','start','-W','-n',APP+'/.MainActivity')
     image=subprocess.run([ADB,'exec-out','screencap','-p'],capture_output=True,check=True).stdout
     (ROOT/'verification/customer-emulator.png').write_bytes(image)
-    report={'device':adb('shell','getprop','ro.product.model'),'android_api':adb('shell','getprop','ro.build.version.sdk'),'checks':checks,'passed':len(checks),'failed':0,'source_dependency':'ai.nords:nordsai-android:0.1.0-alpha.0 via Maven, no project(:sdk)'}
+    report={'device':adb('shell','getprop','ro.product.model'),'android_api':adb('shell','getprop','ro.build.version.sdk'),'checks':checks,'passed':len(checks),'failed':0,'source_dependency':'ai.nords:nordsai-android:0.1.0-alpha.1 via Maven, no project(:sdk)'}
     (ROOT/'verification/customer-acceptance.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'passed':len(checks),'failed':0}))
 if __name__=='__main__':
