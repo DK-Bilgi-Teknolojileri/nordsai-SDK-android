@@ -163,6 +163,39 @@ class DeviceTest {
         assertFalse(c.isPrivacyContextCurrent(context).done()); assertEquals(TrackResult.PRIVACY_REQUIRED, c.setConsent(Consent.GRANTED).done())
         c.shutdown().done(); clients.remove(c); c = client(); assertNull(c.snapshot().done().installationId)
     }
+    @Test fun testMetaAppEventsRequireCurrentAdvertisingPermission() {
+        val c = client()
+        val delivered = mutableListOf<Pair<String, Map<String, String>>>()
+        var initialized = false
+        val meta = MetaAppEvents(c, { initialized = true }) { name, parameters ->
+            delivered.add(name to parameters)
+        }
+        assertFalse(meta.tryInitialize().done())
+        assertFalse(meta.tutorialCompleted().done())
+        val granted = PrivacyDecisionInput(
+            "v1", 60_000, mapOf(
+                Purpose.ANALYTICS to Consent.GRANTED,
+                Purpose.ADVERTISING_MEASUREMENT to Consent.GRANTED,
+                Purpose.CROSS_APP_TRACKING to Consent.GRANTED
+            ), audience = Audience.ADULT, saleOrShareOptOut = false
+        )
+        c.updatePrivacy(granted).done()
+        val prior = c.capturePrivacyContext().done()
+        assertTrue(meta.tryInitialize(prior).done())
+        assertTrue(initialized)
+        assertTrue(meta.tutorialCompleted(prior).done())
+        assertTrue(meta.levelAchieved(4, prior).done())
+        assertFalse(meta.levelAchieved(0, prior).done())
+        c.updatePrivacy(granted.copy(globalPrivacyControl = true)).done()
+        assertFalse(meta.tutorialCompleted().done())
+        c.updatePrivacy(granted).done()
+        assertFalse(meta.tutorialCompleted(prior).done())
+        assertEquals(listOf(
+            "fb_mobile_tutorial_completion" to mapOf("fb_success" to "1"),
+            "fb_mobile_level_achieved" to mapOf("fb_level" to "4")
+        ), delivered)
+    }
+
     @Test fun testPrivacyExpiryUsesMonotonicDeadlineAndRevokeTombstone() {
         var c = client(); c.updatePrivacy(PrivacyDecisionInput("v1", 60_000, mapOf(Purpose.ANALYTICS to Consent.GRANTED))).done()
         clock.mono += 60_001; clock.wall -= 1000; assertEquals(TrackResult.CONSENT_REQUIRED, c.action("late").done()); assertEquals(0, c.snapshot().done().queuedEvents)

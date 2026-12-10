@@ -149,8 +149,23 @@ class NordsClient internal constructor(
     fun capturePrivacyContext(): CompletableFuture<PrivacyContext> = submit { PrivacyContext(this, generation) }
     fun isPrivacyContextCurrent(context: PrivacyContext): CompletableFuture<Boolean> = submit { ready() == null && context.owner === this && context.generation == generation }
     fun canInitializeAdvertisingProvider(requiresCrossAppTracking: Boolean): CompletableFuture<Boolean> = submit {
-        val d = decision
-        ready() == null && d != null && d.allows(Purpose.ADVERTISING_MEASUREMENT, clock.utcMs()) && (!requiresCrossAppTracking || d.allows(Purpose.CROSS_APP_TRACKING, clock.utcMs()))
+        allowsAdvertisingProvider(requiresCrossAppTracking)
+    }
+
+    private fun allowsAdvertisingProvider(requiresCrossAppTracking: Boolean): Boolean {
+        val current = decision ?: return false
+        val now = clock.utcMs()
+        return ready() == null && current.allows(Purpose.ADVERTISING_MEASUREMENT, now) &&
+            (!requiresCrossAppTracking || current.allows(Purpose.CROSS_APP_TRACKING, now))
+    }
+
+    internal fun dispatchMetaAppEvent(context: PrivacyContext?, operation: () -> Unit): CompletableFuture<Boolean> = submit {
+        if (!allowsAdvertisingProvider(requiresCrossAppTracking = true) ||
+            (context != null && (context.owner !== this || context.generation != generation))
+        ) return@submit false
+
+        operation()
+        true
     }
     /** Builds a request only. Submit through the host's authenticated backend, never the public SDK transport. */
     fun makeDataRightsRequest(kind: String): CompletableFuture<String> = submit {

@@ -31,6 +31,8 @@ implementation("ai.nords:nordsai-android:0.1.0-alpha.0")
 
 Maven metadata Kotlin stdlib ve OkHttp/Okio bağımlılıklarını taşır. Yalnız AAR dosyasını `libs/` içine koyuyorsanız `implementation(files("libs/nordsai-android-0.1.0-alpha.0.aar"))` yanında `implementation("com.squareup.okhttp3:okhttp:4.12.0")` ve Kotlin stdlib gerekir; Maven tercih edilir. SDK AndroidX runtime veya reklam/attribution SDK'sı gerektirmez. INTERNET izni AAR manifestinden birleşir; runtime izin penceresi açmaz.
 
+Meta App Events kullanacak uygulamalar Meta SDK’yı kendi app modülüne ekleyip izin kontrollü [Kotlin entegrasyon örneğini](sample/meta-app-events/README.md) kullanabilir.
+
 ## Panelden uygulamaya
 
 1. Panelde Native Android / Kotlin target'lı proje ve ortam açın. `app_id`, `environment`, HTTPS origin ve public ingestion SDK key alın. Server secret veya panel JWT'sini uygulamaya koymayın.
