@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.2
+
+Native Facebook App Events 19.0.1 resolves during the mobile build. Credentials are optional. Tutorial and level forwarding requires explicit privacy approval.
+
+
 ## 0.1.0-alpha.1 — 2026-12-10
 
 - Add an optional Meta App Events adapter and Kotlin host example. The host installs the official Meta SDK.

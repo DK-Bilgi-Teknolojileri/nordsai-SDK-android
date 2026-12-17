@@ -7,7 +7,7 @@ android {
     buildTypes { release { isMinifyEnabled = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt")) } }
 }
 dependencies {
-    implementation("ai.nords:nordsai-android:0.1.0-alpha.1")
+    implementation("ai.nords:nordsai-android:0.1.0-alpha.2")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("junit:junit:4.13.2")
 }

@@ -1,8 +1,9 @@
-NordsSDK for Android 0.1.0-alpha.1
+NordsSDK for Android 0.1.0-alpha.2
 Native Kotlin SDK and local verification assets for NordsAI.
 Distribution and product licensing are governed by the owner's NordsAI terms.
 
 Runtime dependencies are resolved separately by Maven:
+- Facebook Core 19.0.1 — Meta, Facebook Platform License. https://github.com/meta/facebook-android-sdk
 - Kotlin standard library 2.2.10 — JetBrains, Apache License 2.0.
 - OkHttp 4.12.0 and Okio 3.6.0 — Square contributors, Apache License 2.0.
 Their upstream notices/licenses remain applicable. No provider SDK is bundled.

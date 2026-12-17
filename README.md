@@ -5,7 +5,7 @@
 > Bu belgedeki platform/ürün ayrıntıları korunur; backend wire/API sözleşmesinde birleşik paket önceliklidir. Eski “tek ana rehber” ve endpoint durum ifadeleri ilgili tarihin kaydıdır. Yerel client şemaları bütün ailelerin server validator'ı olarak kullanılmamalıdır.
 <!-- nordsai-shared-backend-contract:end -->
 
-Native Android library · `ai.nords:nordsai-android:0.1.0-alpha.1` · Android API 26+ · Kotlin / Java 17.
+Native Android library · `ai.nords:nordsai-android:0.1.0-alpha.2` · Android API 26+ · Kotlin / Java 17.
 
 Unity, React Native ve native Swift ile aynı ingestion protocol 1, mobil event schema 3, usage v1 ve feature config v1 sözleşmeleri kullanılır. SDK ailesi **android_kotlin**, platform **Android**. Yerel collector ve ortak backend/panel devri dahildir. Şirketin gerçek backend bağlantısını backend geliştiricisi yapacaktır.
 
@@ -26,12 +26,12 @@ repositories {
     mavenCentral()
 }
 // app/build.gradle.kts
-implementation("ai.nords:nordsai-android:0.1.0-alpha.1")
+implementation("ai.nords:nordsai-android:0.1.0-alpha.2")
 ```
 
-Maven metadata Kotlin stdlib ve OkHttp/Okio bağımlılıklarını taşır. Yalnız AAR dosyasını `libs/` içine koyuyorsanız `implementation(files("libs/nordsai-android-0.1.0-alpha.1.aar"))` yanında `implementation("com.squareup.okhttp3:okhttp:4.12.0")` ve Kotlin stdlib gerekir; Maven tercih edilir. SDK AndroidX runtime veya reklam/attribution SDK'sı gerektirmez. INTERNET izni AAR manifestinden birleşir; runtime izin penceresi açmaz.
+Yerel Maven deposu Kotlin, OkHttp ve Facebook Core 19.0.1 bağımlılıklarını çözer. AAR dosyasını tek başına kopyalamayın. AndroidX etkin olmalı.
 
-Meta App Events kullanacak uygulamalar Meta SDK’yı kendi app modülüne ekleyip izin kontrollü [Kotlin entegrasyon örneğini](sample/meta-app-events/README.md) kullanabilir.
+Facebook App Events derleme sırasında eklenir. Kimlik bilgileri isteğe bağlıdır. [Kurulum](sample/meta-app-events/README.md)
 
 ## Panelden uygulamaya
 

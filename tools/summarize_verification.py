@@ -11,7 +11,7 @@ def suite(path, destination):
     r=ET.parse(path).getroot();shutil.copy2(path,OUT/destination)
     return {k:int(r.attrib.get(k,0)) for k in ('tests','failures','errors','skipped')}
 def main():
-    summary={'date':date.today().isoformat(),'sdk_version':'0.1.0-alpha.1','sdk_name':'android_kotlin','platform':'Android','environment':'local fixture + API37 arm64 emulator'}
+    summary={'date':date.today().isoformat(),'sdk_version':'0.1.0-alpha.2','sdk_name':'android_kotlin','platform':'Android','environment':'local fixture + API37 arm64 emulator'}
     summary['unit']=suite(ROOT/'sdk/build/test-results/testDebugUnitTest/TEST-ai.nords.sdk.ContractTest.xml','unit-tests.xml')
     summary['android']=suite(next((ROOT/'sdk/build/outputs/androidTest-results/connected/debug').glob('TEST-*.xml')),'android-tests.xml')
     summary['customer_http']=suite(next((ROOT/'customer/app/build/outputs/androidTest-results/connected/debug').glob('TEST-*.xml')),'customer-http-tests.xml')

@@ -1,26 +1,9 @@
-# Optional Meta App Events for Android
+# Facebook App Events
 
-Add Meta's App Events library to the **host app** and copy [MetaHostIntegration.kt](MetaHostIntegration.kt) into that app module. Use a pinned version of `com.facebook.android:facebook-core`. This example targets 19.0.1. [Meta Android releases](https://github.com/facebook/facebook-android-sdk/releases) · [App Events setup](https://developers.facebook.com/documentation/app-events/getting-started-app-events-android)
+In your app call val fb = nords.facebook(appId, clientToken). nords.facebook() is disabled. On Android check the merged manifest. FacebookInitProvider must be removed and AutoInitEnabled, AutoLogAppEventsEnabled, AdvertiserIDCollectionEnabled, AutoLogMetaDataEnabled and AutoLogProductImprovementEnabled must be false. Review ad permissions brought by the dependency.
 
-```kotlin
-dependencies {
-    implementation("com.facebook.android:facebook-core:19.0.1")
-}
-```
+After privacy approval call fb.tryInitialize(). Call fb.tutorialCompleted() and fb.levelAchieved(1) from successful actions. These are separate from Nords tracking. Use asynchronous results on Kotlin and React Native.
 
-Set the Android package name in the Meta test app and define `facebook_app_id` (numeric ID as a string) and `facebook_client_token` using that app's values. Merge the following into the host manifest's `application` element. Declare `xmlns:tools="http://schemas.android.com/tools"` on `manifest`. The provider removal is for a host that starts Meta exclusively through the consent-controlled example.
+Use a numeric Meta App ID and its public Client Token only. Both are optional. Never use an App Secret or Marketing API token. Nords resolves native Facebook App Events at build time. Leave identifiers unset for Nords alone. Use one owner for Meta integration and remove duplicate manual initialization and logging. Review any existing Facebook Login integration before migration.
 
-```xml
-<meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
-<meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
-<meta-data android:name="com.facebook.sdk.AutoInitEnabled" android:value="false"/>
-<meta-data android:name="com.facebook.sdk.AutoLogAppEventsEnabled" android:value="false"/>
-<meta-data android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled" android:value="false"/>
-<meta-data android:name="com.facebook.sdk.AutoLogMetaDataEnabled" android:value="false"/>
-<meta-data android:name="com.facebook.sdk.AutoLogProductImprovementEnabled" android:value="false"/>
-<provider android:name="com.facebook.internal.FacebookInitProvider" tools:node="remove"/>
-```
-
-Create one binding for the initialized Nords client. After applying the real privacy choice, call `meta.tryInitialize()` and wait for the future to report success before using the two game callbacks. Call `meta.tutorialCompleted()` when the tutorial finishes successfully and `meta.levelAchieved(1)` when level 1 is won. The level number is one-based. The callbacks recheck current permission and complete with `false` when dispatch is denied. Handle exceptional futures as telemetry errors so gameplay can continue.
-
-Check the final merged manifest and cold-launch network traffic before granting permission. In the Meta test app's Events Manager, expect one `fb_mobile_tutorial_completion` with `fb_success="1"` and one `fb_mobile_level_achieved` with `fb_level="1"`. Repeat after withdrawing permission and confirm subsequent callbacks produce no new conversions.
+Forwarding requires analytics, advertising measurement and cross-app tracking permission under the current policy, an eligible adult audience, no applicable opt-out and authorized ATT on iOS. Reapply changes promptly. Revocation stops new Nords forwarding, not past events or another integration. Verify fb_mobile_tutorial_completion and fb_mobile_level_achieved in Events Manager on a device. A local return value cannot confirm remote delivery.

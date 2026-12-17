@@ -6,7 +6,7 @@ import shutil
 import zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.1.0-alpha.1'
+VERSION='0.1.0-alpha.2'
 NAME=f'nordsai-android-sdk-{VERSION}'
 SOURCE_EXCLUDES=('__pycache__','*.pyc','build','.gradle','.kotlin','local.properties',
                  'gradle-daemon-jvm.properties','*.asc','*.gpg','*.pgp','*.kbx','*.jks','*.keystore','.env','.env.*')

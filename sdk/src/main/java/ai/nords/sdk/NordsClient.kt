@@ -21,6 +21,12 @@ class NordsClient internal constructor(
     private val worker: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "NordsAI-state") }
     private val network = Executors.newFixedThreadPool(2) { r -> Thread(r, "NordsAI-network") }
     private val scope = "${options.appId}|${options.environment.wire}"
+    private val applicationContext = context.applicationContext
+
+    /** Keep the default empty for a Nords-only installation. */
+    fun facebook(appId: String = "", clientToken: String = "") =
+        FacebookEvents(this, applicationContext, appId.trim(), clientToken.trim())
+
     private val root = context.applicationContext.noBackupFilesDir
     private val store = SQLiteStore(File(root, "nordsai/${sha256(scope.toByteArray())}"), scope)
     private val privacyStorage = PrivacyStorage(File(root, "nordsai-preferences/${sha256(scope.toByteArray())}.json"))
@@ -62,7 +68,7 @@ class NordsClient internal constructor(
     }
     companion object {
         const val SDK_NAME = "android_kotlin"
-        const val SDK_VERSION = "0.1.0-alpha.1"
+        const val SDK_VERSION = "0.1.0-alpha.2"
         @JvmStatic fun create(context: Context, options: NordsOptions, delivery: DeliveryOptions? = null): NordsClient =
             NordsClient(context, options, delivery, SystemNordsClock, HttpTransport(), true)
     }
@@ -159,13 +165,15 @@ class NordsClient internal constructor(
             (!requiresCrossAppTracking || current.allows(Purpose.CROSS_APP_TRACKING, now))
     }
 
-    internal fun dispatchMetaAppEvent(context: PrivacyContext?, operation: () -> Unit): CompletableFuture<Boolean> = submit {
+    internal fun dispatchMetaAppEvent(context: PrivacyContext?, operation: () -> Unit) =
+        dispatchFacebook(context) { operation(); true }
+
+    internal fun dispatchFacebook(context: PrivacyContext?, operation: () -> Boolean): CompletableFuture<Boolean> = submit {
         if (!allowsAdvertisingProvider(requiresCrossAppTracking = true) ||
             (context != null && (context.owner !== this || context.generation != generation))
         ) return@submit false
 
         operation()
-        true
     }
     /** Builds a request only. Submit through the host's authenticated backend, never the public SDK transport. */
     fun makeDataRightsRequest(kind: String): CompletableFuture<String> = submit {
